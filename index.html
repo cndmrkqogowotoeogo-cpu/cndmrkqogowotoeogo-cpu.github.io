@@ -80,7 +80,7 @@ body.dark .dialog-close{background:#263449;color:#fff}.dialog h2{font-size:21px;
 </div></section>
 <section class="editorial"><div><h2>اعتماد، با شفافیت ساخته می‌شود.</h2><p>در این رسانه تلاش می‌کنیم میان خبر، تحلیل و محتوای آموزشی تفاوت روشن بگذاریم؛ منابع را معرفی کنیم و در صورت بروز خطا، اصلاحیه منتشر کنیم.</p></div><a href="editorial.html">اصول تحریریه ←</a></section>
 </main>
-<div class="dialog-backdrop" id="articleDialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog"><button class="dialog-close" id="dialogClose" type="button" aria-label="بستن">×</button><div class="dialog-meta" id="dialogMeta"></div><h2 id="dialogTitle"></h2><p id="dialogText"></p><div class="dialog-actions"><button id="dialogShare" type="button">اشتراک‌گذاری</button><button id="dialogClose2" type="button">بستن مطلب</button></div></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div><button id="toTop" type="button" aria-label="بازگشت به بالای صفحه">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><button id="toTop" type="button" aria-label="بازگشت به بالای صفحه">↑</button>
 <nav class="mobile-nav" aria-label="ناوبری موبایل"><a class="active" href="#home"><span>⌂</span>خانه</a><a href="#latest"><span>▤</span>مطالب</a><a href="#topics"><span>◫</span>موضوعات</a><a href="archive.html"><span>▦</span>آرشیو</a><a href="about.html"><span>◉</span>درباره</a></nav>
 <footer><div class="container footer-row"><div><div class="footer-brand">رسانه محمدمهدی حمزه‌ای</div><div>خبر، دانش، بینش · انتشار مسئولانه و شفاف</div></div><div class="footer-links"><a href="about.html">درباره</a><a href="contact.html">ارتباط</a><a href="privacy.html">حریم خصوصی</a><a href="editorial.html">اصول انتشار</a></div><span>© <span id="year"></span> تمامی حقوق محفوظ است.</span></div></footer>
 <script>
@@ -94,12 +94,14 @@ function apply(){const q=search.value.trim().toLocaleLowerCase('fa'),only=savedB
 filters.addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;active=b.dataset.filter;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));apply()});
 search.addEventListener('input',apply);savedBtn.addEventListener('click',()=>{const on=savedBtn.getAttribute('aria-pressed')!=='true';savedBtn.setAttribute('aria-pressed',String(on));savedBtn.textContent=on?'نمایش همه مطالب':'♡ ذخیره‌شده‌ها';apply()});
 
-/* افزودن جزئیات تعاملی به کارت‌ها */
-let currentCard=null;
-cards.forEach(card=>{const title=card.querySelector('h3').textContent,desc=card.querySelector('.article-body p').textContent,category=card.querySelector('.label').textContent;const foot=card.querySelector('.article-foot');const actions=document.createElement('div');actions.className='article-actions';const detail=document.createElement('button');detail.type='button';detail.className='detail-btn';detail.textContent='مطالعه بیشتر ←';detail.addEventListener('click',()=>{currentCard=card;$('#dialogMeta').textContent=category+' · محتوای آموزشی';$('#dialogTitle').textContent=title;$('#dialogText').textContent=desc+' این مطلب در نسخه نمایشی رسانه ارائه شده است. برای انتشار عمومی، محتوای کامل، نویسنده و منابع مرتبط باید به صفحه اختصاصی آن افزوده شوند.';$('#articleDialog').classList.add('open');document.body.style.overflow='hidden';$('#dialogClose').focus()});actions.append(detail,foot.querySelector('.save'));foot.replaceChildren(actions)});
-const closeDialog=()=>{$('#articleDialog').classList.remove('open');document.body.style.overflow='';};
-$('#dialogClose').addEventListener('click',closeDialog);$('#dialogClose2').addEventListener('click',closeDialog);$('#articleDialog').addEventListener('click',e=>{if(e.target.id==='articleDialog')closeDialog()});addEventListener('keydown',e=>{if(e.key==='Escape')closeDialog()});
-$('#dialogShare').addEventListener('click',async()=>{const title=$('#dialogTitle').textContent;try{if(navigator.share)await navigator.share({title,text:$('#dialogText').textContent,url:location.href});else{await navigator.clipboard.writeText(title+' — '+location.href);showToast('عنوان مطلب کپی شد')}}catch{}});
+/* اتصال کارت‌ها به صفحه کامل هر مطلب */
+const articlePaths=['active-learning','ai-verification','realistic-planning','history-sources','constructive-dialogue','account-security','inflation-purchasing-power','correlation-causation','sustainable-development'];
+cards.forEach((card,i)=>{
+ const foot=card.querySelector('.article-foot');
+ const actions=document.createElement('div');actions.className='article-actions';
+ const detail=document.createElement('a');detail.className='detail-btn';detail.href='/articles/'+articlePaths[i]+'.html';detail.textContent='مطالعه کامل ←';
+ actions.append(detail,foot.querySelector('.save'));foot.replaceChildren(actions);
+});
 function showToast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
 const themeKey='mediaTheme';function setTheme(dark){document.body.classList.toggle('dark',dark);$('#themeToggle').textContent=dark?'☀':'☾';$('#themeToggle').setAttribute('aria-label',dark?'فعال‌کردن حالت روشن':'فعال‌کردن حالت تاریک');document.querySelector('meta[name="theme-color"]').content=dark?'#0c1422':'#101827';localStorage.setItem(themeKey,dark?'dark':'light')}
 setTheme(localStorage.getItem(themeKey)==='dark');$('#themeToggle').addEventListener('click',()=>setTheme(!document.body.classList.contains('dark')));
