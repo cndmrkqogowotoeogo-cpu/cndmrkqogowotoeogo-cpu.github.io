@@ -31,6 +31,59 @@ main{padding:26px 0 48px}.hero-layout{display:grid;grid-template-columns:1.5fr .
 footer{background:#0a192a;color:#d7e0e9;padding:21px 0;font-size:12px}footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:800px){.archive-summary{grid-template-columns:1fr 1fr}.hero-layout{grid-template-columns:1fr}.profile{flex-direction:row;justify-content:flex-start;text-align:right;gap:14px}.profile img{width:72px;height:72px;margin:0}.grid{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.archive-summary{grid-template-columns:1fr 1fr}.hero{padding:24px}.hero h2{font-size:27px}.grid{grid-template-columns:1fr}.tools{align-items:stretch;flex-direction:column}.tools input{width:100%}.mast-note{display:none}.top .wrap{font-size:10px}.nav a{padding:10px 12px}}
+
+/* Modern editorial refresh */
+:root{--navy:#101d35;--blue:#315d86;--gold:#d5a85f;--bg:#f4f6fa;--line:#e6eaf0;--shadow:0 16px 42px rgba(17,35,59,.08)}
+body{background:radial-gradient(ellipse at 85% 0%,#e8eef6 0,transparent 34%),var(--bg);color:#18263a}
+.top{background:linear-gradient(90deg,#091426,#172d4a);letter-spacing:.1px}
+header{background:rgba(255,255,255,.94);backdrop-filter:blur(16px)}
+.mast{padding:17px 0}
+.monogram{border-radius:17px;background:linear-gradient(145deg,#132b49,#315d86);box-shadow:0 8px 18px #10243d26}
+.brand h1{letter-spacing:-.6px}
+nav{position:sticky;top:0;z-index:20;background:rgba(13,31,54,.96);backdrop-filter:blur(14px);box-shadow:0 8px 24px #0b1c3020}
+.nav{scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{position:relative;transition:background .2s,color .2s}
+.nav a:after{content:"";position:absolute;bottom:5px;right:15px;left:15px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .2s}
+.nav a:hover:after{transform:scaleX(1)}
+main{padding-top:32px}
+.hero-layout{gap:20px}
+.hero{min-height:320px;padding:clamp(28px,4vw,48px);border-radius:24px;background:radial-gradient(circle at 12% 18%,#ffffff18 0 2px,transparent 3px),linear-gradient(125deg,#0d1d34 0%,#173b5f 58%,#315d86 100%);box-shadow:0 22px 55px #10243d24}
+.hero:before{content:"";position:absolute;width:380px;height:380px;border:1px solid #ffffff1c;border-radius:50%;left:-100px;top:-210px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}
+.hero h2{max-width:660px;letter-spacing:-.8px}
+.hero p{font-size:14px;line-height:2.2}
+.button{padding:11px 22px;border-radius:11px;box-shadow:0 8px 18px #0002;transition:transform .2s,box-shadow .2s}
+.button:hover{transform:translateY(-2px);box-shadow:0 12px 24px #0003}
+.profile{border-radius:24px;box-shadow:0 18px 42px #1229430c;position:relative;overflow:hidden}
+.profile:before{content:"";position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,var(--gold),#f0d9ae)}
+.profile img{box-shadow:0 8px 22px #10243d18}
+.title{margin-top:36px;margin-bottom:16px}
+.title h2{font-size:20px;letter-spacing:-.3px}
+.tools input{border-radius:13px;padding:12px 16px;box-shadow:0 5px 16px #10243d08}
+.tools input:focus{border-color:var(--gold);box-shadow:0 0 0 4px #d5a85f22}
+.utilitybar button,.filter{transition:all .18s ease}
+.utilitybar button:hover{border-color:#c5a16b;background:#fbf8f2;transform:translateY(-1px)}
+.filter{padding:8px 15px}
+.grid{gap:17px}
+.card{position:relative;overflow:hidden;border-radius:18px;padding:21px;box-shadow:0 10px 28px #12294309;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card:before{content:"";position:absolute;top:0;right:0;width:4px;height:100%;background:linear-gradient(180deg,var(--gold),#e8d4b5);opacity:.85}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 38px #12294316;border-color:#d6c19f}
+.tag{display:inline-flex;background:#f7f0e5;border-radius:30px;padding:3px 10px;color:#8b642f}
+.card h3{font-size:16px;line-height:1.9;margin-top:10px}
+.card p{font-size:13px;line-height:2.15}
+.meta{font-size:11px}
+.categories{gap:14px}
+.cat{border-radius:16px;padding:18px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.cat:after{content:"↗";position:absolute;left:15px;top:12px;color:#b38a50;font-size:17px;opacity:.7}
+.cat:hover{transform:translateY(-3px);border-color:#d5b987;box-shadow:0 12px 25px #1229430c}
+.about{border-radius:18px;box-shadow:0 8px 24px #12294308;line-height:2.1}
+footer{background:linear-gradient(110deg,#081426,#142b47)}
+#toTop{position:fixed;left:20px;bottom:20px;width:46px;height:46px;border:0;border-radius:15px;background:#10243d;color:#fff;font-size:21px;box-shadow:0 10px 25px #10243d35;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s;z-index:30}
+#toTop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+:focus-visible{outline:3px solid #d5a85f;outline-offset:3px}
+@media(max-width:800px){main{padding-top:20px}.hero{min-height:260px}.grid{gap:12px}}
+@media(max-width:520px){.hero{border-radius:19px;padding:25px 22px}.profile{border-radius:18px}.card{padding:18px;border-radius:16px}.categories{gap:10px}.cat{padding:15px}.title{margin-top:28px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"رسانه محمدمهدی حمزه‌ای","url":"https://cndmrkqogowotoeogo-cpu.github.io/","inLanguage":"fa","description":"رسانه‌ای برای خبر، آموزش، فرهنگ و فناوری."}</script>
 </head>
@@ -69,9 +122,11 @@ footer{background:#0a192a;color:#d7e0e9;padding:21px 0;font-size:12px}footer .wr
 </section>
 <section class="about" id="about"><h2>درباره رسانه</h2><p>رسانه محمدمهدی حمزه‌ای با هدف گردآوری و انتشار مطالب آموزشی، فرهنگی، اجتماعی و فناوری شکل گرفته است. اصل تحریریه، دقت در نقل اطلاعات، تفکیک واقعیت از تحلیل، ذکر منبع و اصلاح خطاهای احتمالی است. مطالب خبری روز پس از بررسی و با درج منبع و زمان انتشار منتشر خواهند شد.</p></section>
 </main>
+<button id="toTop" type="button" aria-label="بازگشت به بالای صفحه">↑</button>
 <footer id="contact"><div class="wrap"><span>© <span id="year"></span> رسانه محمدمهدی حمزه‌ای</span><span><a href="editorial.html">اصول انتشار</a> · انتشار مسئولانه و شفاف</span></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+const toTop=document.getElementById('toTop');window.addEventListener('scroll',()=>toTop.classList.toggle('show',window.scrollY>420),{passive:true});toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 const input=document.getElementById('search'),cards=[...document.querySelectorAll('#articles .card')],empty=document.getElementById('empty'),bar=document.getElementById('filterbar'),count=document.getElementById('resultCount');
 let activeFilter='all';
 const categories=[...new Set(cards.map(card=>card.querySelector('.tag')?.textContent.trim()).filter(Boolean))];
