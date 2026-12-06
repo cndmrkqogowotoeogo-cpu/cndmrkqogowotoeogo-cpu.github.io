@@ -44,10 +44,10 @@ main{padding:18px 0 35px}.lead-layout{display:grid;grid-template-columns: minmax
 .about{padding:16px}.about h3{margin:0 0 7px;background:var(--navy);color:#fff;padding:8px 12px;border-radius:8px}.about p{font-size:.88rem;margin:0;color:#42546a}
 section.more{margin-top:32px}.section-title{display:flex;align-items:center;gap:12px;margin-bottom:14px}.section-title h2{margin:0;color:var(--navy)}.section-title:after{content:"";height:2px;background:var(--line);flex:1}
 .news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.story{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}.story small{color:#0a66c2;font-weight:800}.story h3{margin:5px 0}.story p{margin:0;color:#596b80;font-size:.93rem}.story a{display:inline-block;color:#0759bd;font-weight:700;margin-top:8px}
-.ticker{background:var(--navy);color:white;padding:13px 0;margin-top:32px}.ticker b{color:var(--gold);margin-left:15px}
+.searchbar{margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;grid-template-columns:auto minmax(180px,1fr) auto;align-items:center;gap:14px}.searchbar label{font-weight:800;color:var(--navy)}.searchbar input{width:100%;border:1px solid #cbd8e6;border-radius:8px;padding:10px 12px;font:inherit;outline-color:var(--blue)}.searchbar span{font-size:.82rem;color:var(--muted)}.story[hidden]{display:none}.ticker{background:var(--navy);color:white;padding:13px 0;margin-top:32px}.ticker b{color:var(--gold);margin-left:15px}
 footer{text-align:center;padding:20px;color:#6b7b8d;font-size:.88rem}
 @media(max-width:900px){.lead-layout{grid-template-columns:1fr}.lower{grid-template-columns:repeat(2,1fr)}.about{grid-column:span 2}.hero{grid-template-columns:.7fr 1.3fr}}
-@media(max-width:600px){.mast{min-height:110px}.logo{width:65px;height:65px;font-size:2rem}.mast p{font-size:.85rem}.nav a{padding:9px 11px;font-size:.85rem}.hero{grid-template-columns:1fr}.portrait{min-height:180px;grid-row:1}.portrait img{min-height:260px;max-height:340px;object-position:center 22%}.hero-copy{padding:22px}.lower{grid-template-columns:1fr 1fr}.news-grid{grid-template-columns:1fr}.topline{font-size:.72rem}}
+@media(max-width:600px){.searchbar{grid-template-columns:1fr;gap:6px}.searchbar span{font-size:.78rem}.mast{min-height:110px}.logo{width:65px;height:65px;font-size:2rem}.mast p{font-size:.85rem}.nav a{padding:9px 11px;font-size:.85rem}.hero{grid-template-columns:1fr}.portrait{min-height:180px;grid-row:1}.portrait img{min-height:260px;max-height:340px;object-position:center 22%}.hero-copy{padding:22px}.lower{grid-template-columns:1fr 1fr}.news-grid{grid-template-columns:1fr}.topline{font-size:.72rem}}
 </style><script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -63,8 +63,9 @@ footer{text-align:center;padding:20px;color:#6b7b8d;font-size:.88rem}
 <body>
 <div class="topline"><div class="wrap"><span>رسانه شخصی | آگاهی، دانایی، آینده‌ای روشن‌تر</span><span>وب‌سایت شخصی | آموزش، فرهنگ و دانستنی‌ها</span></div></div>
 <header class="masthead"><div class="wrap mast"><div><h1>رسانه محمدمهدی حمزه‌ای</h1><p>آگاهی، دانایی، آینده‌ای روشن‌تر</p></div><img class="logo" src="profile.jpg" alt="پرتره محمدمهدی حمزه‌ای" loading="eager"></div></header>
-<div class="navbar"><nav class="wrap nav"><a class="active" href="#home">صفحه اصلی</a><a href="#news">اخبار</a><a href="#learning">آموزش</a><a href="#knowledge">دانستنی‌ها</a><a href="#about">درباره من</a><a href="#contact">تماس با ما</a></nav></div>
+<div class="navbar"><nav class="wrap nav"><a class="active" href="#home">صفحه اصلی</a><a href="#news">اخبار</a><a href="#learning">آموزش</a><a href="#knowledge">دانستنی‌ها</a><a href="#culture">فرهنگ</a><a href="#society">جامعه</a><a href="#technology">فناوری</a><a href="#about">درباره من</a><a href="#contact">تماس</a></nav></div>
 <main class="wrap" id="home">
+<div class="searchbar" role="search"><label for="site-search">جست‌وجو در مطالب سایت</label><input id="site-search" type="search" placeholder="مثلاً هوش مصنوعی، تاریخ، مطالعه..." autocomplete="off"><span id="search-status" aria-live="polite">عنوان و متن مقاله‌ها را جست‌وجو کنید.</span></div>
 <div class="lead-layout">
 <section class="hero"><div class="portrait"><img src="profile.jpg" alt="پرتره محمدمهدی حمزه‌ای"></div><div class="hero-copy"><span class="welcome">به وب‌سایت ما خوش آمدید</span><h2>رسانه محمدمهدی حمزه‌ای<br><span>منبعی برای آگاهی و دانایی</span></h2><p>در این رسانه، تازه‌ترین مطالب آموزشی، دانستنی‌های فرهنگی و اجتماعی و گزیده‌ای از خبرها را دنبال کنید.</p><a class="button" href="#news">بیشتر بدانید ←</a></div></section>
 <aside class="panel"><h3>منتخب مطالب</h3><div class="news-list">
@@ -121,5 +122,5 @@ footer{text-align:center;padding:20px;color:#6b7b8d;font-size:.88rem}
 </main>
 <div class="ticker"><div class="wrap"><b>خبر فوری:</b> آگاهی، دانایی و یادگیری؛ مسیر ساختن آینده‌ای روشن‌تر</div></div>
 <footer>© <span id="year"></span> رسانه محمدمهدی حمزه‌ای</footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+<script>document.getElementById("year").textContent=new Date().getFullYear();const search=document.getElementById("site-search");const cards=[...document.querySelectorAll(".story")];const status=document.getElementById("search-status");search.addEventListener("input",()=>{const q=search.value.trim().toLocaleLowerCase("fa");let count=0;cards.forEach(card=>{const match=card.innerText.toLocaleLowerCase("fa").includes(q);card.hidden=!!q&&!match;if(match)count++;});status.textContent=q?(count+" مطلب پیدا شد"):"عنوان و متن مقاله‌ها را جست‌وجو کنید.";});</script>
 </body></html>
