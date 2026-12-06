@@ -88,7 +88,7 @@ img[data-zoomable="true"]{cursor:zoom-in}
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div><button id="toTop" type="button" aria-label="بازگشت به بالای صفحه">↑</button>
 <nav class="mobile-nav" aria-label="ناوبری موبایل"><a class="active" href="#home"><span>⌂</span>خانه</a><a href="#latest"><span>▤</span>مطالب</a><a href="#topics"><span>◫</span>موضوعات</a><a href="archive.html"><span>▦</span>آرشیو</a><a href="about.html"><span>◉</span>درباره</a></nav>
-<footer><div class="container footer-row"><div><div class="footer-brand">رسانه محمدمهدی حمزه‌ای</div><div>خبر، دانش، بینش · انتشار مسئولانه و شفاف</div></div><div class="footer-links"><a href="about.html">درباره</a><a href="contact.html">ارتباط</a><a href="privacy.html">حریم خصوصی</a><a href="editorial.html">اصول انتشار</a></div><span>© <span id="year"></span> تمامی حقوق محفوظ است.</span></div></footer>
+<footer><div class="container footer-row"><div><div class="footer-brand">رسانه محمدمهدی حمزه‌ای</div><div>خبر، دانش، بینش · انتشار مسئولانه و شفاف</div></div><div class="footer-links"><a href="about.html">درباره</a><a href="contact.html">ارتباط</a><a href="privacy.html">حریم خصوصی</a><a href="editorial.html">اصول انتشار</a><a href="terms.html">شرایط استفاده</a></div><span>© <span id="year"></span> تمامی حقوق محفوظ است.</span></div></footer>
 <script>
 const $=s=>document.querySelector(s),cards=[...document.querySelectorAll('.article')],filters=$('#filters'),search=$('#search'),empty=$('#empty'),savedBtn=$('#savedOnly'),key='mediaSavedArticles';
 const getSaved=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return[]}};
