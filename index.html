@@ -22,24 +22,27 @@ main{padding:26px 0 48px}.hero-layout{display:grid;grid-template-columns:1.5fr .
 .profile{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.profile img{width:105px;height:105px;object-fit:cover;object-position:center 25%;border-radius:50%;border:4px solid #f0e5d4;margin-bottom:10px}.profile h3{margin:0;color:var(--navy);font-size:17px}.profile p{font-size:12px;color:var(--muted);margin:3px 0}
 .title{display:flex;align-items:center;gap:12px;margin:29px 0 13px}.title h2{font-size:19px;color:var(--navy);margin:0}.title:after{content:"";height:1px;background:var(--line);flex:1}
 .tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:15px 0}.tools p{font-size:12px;color:var(--muted);margin:0}.tools input{width:min(360px,100%);border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 13px;font:inherit;font-size:13px;outline-color:var(--gold)}
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.filter{border:1px solid var(--line);background:#fff;color:var(--navy);padding:7px 13px;border-radius:30px;font:inherit;font-size:12px;cursor:pointer}.filter.active,.filter:hover{background:var(--navy);color:#fff;border-color:var(--navy)}.archive-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 8px}.archive-summary div{background:#e9eff4;border-radius:12px;padding:12px 15px;display:flex;flex-direction:column}.archive-summary strong{color:var(--navy);font-size:14px}.archive-summary span{color:var(--muted);font-size:11px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;box-shadow:var(--shadow);transition:.2s}.card:hover{transform:translateY(-3px);border-color:#d6c19f}.card[hidden]{display:none}.tag{font-size:11px;color:#9a713b;font-weight:900}.card h3{font-size:15px;line-height:1.7;color:var(--navy);margin:6px 0}.card p{font-size:12px;color:var(--muted);margin:0}.meta{border-top:1px solid var(--line);padding-top:9px;margin-top:12px;font-size:11px;color:#8995a2}
 .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px}.cat b{display:block;color:var(--navy);font-size:14px}.cat span{font-size:11px;color:var(--muted)}
 .about{background:#e9eff4;border-radius:15px;padding:21px;margin-top:25px}.about h2{font-size:17px;color:var(--navy);margin:0 0 5px}.about p{font-size:12px;color:#536476;margin:0}
 .empty{background:#fff;border:1px dashed #cbd5df;border-radius:12px;padding:18px;color:var(--muted);font-size:13px}
 footer{background:#0a192a;color:#d7e0e9;padding:21px 0;font-size:12px}footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-@media(max-width:800px){.hero-layout{grid-template-columns:1fr}.profile{flex-direction:row;justify-content:flex-start;text-align:right;gap:14px}.profile img{width:72px;height:72px;margin:0}.grid{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.hero{padding:24px}.hero h2{font-size:27px}.grid{grid-template-columns:1fr}.tools{align-items:stretch;flex-direction:column}.tools input{width:100%}.mast-note{display:none}.top .wrap{font-size:10px}.nav a{padding:10px 12px}}
+@media(max-width:800px){.archive-summary{grid-template-columns:1fr 1fr}.hero-layout{grid-template-columns:1fr}.profile{flex-direction:row;justify-content:flex-start;text-align:right;gap:14px}.profile img{width:72px;height:72px;margin:0}.grid{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.archive-summary{grid-template-columns:1fr 1fr}.hero{padding:24px}.hero h2{font-size:27px}.grid{grid-template-columns:1fr}.tools{align-items:stretch;flex-direction:column}.tools input{width:100%}.mast-note{display:none}.top .wrap{font-size:10px}.nav a{padding:10px 12px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"رسانه محمدمهدی حمزه‌ای","url":"https://cndmrkqogowotoeogo-cpu.github.io/","inLanguage":"fa","description":"رسانه‌ای برای خبر، آموزش، فرهنگ و فناوری."}</script>
 </head>
 <body>
 <div class="top"><div class="wrap"><span>رسانه آموزشی، فرهنگی و اجتماعی</span><span>دقت در محتوا | احترام به مخاطب</span></div></div>
 <header><div class="wrap mast"><div class="brand"><div class="monogram">ح</div><div><h1>رسانه محمدمهدی حمزه‌ای</h1><p>خبر، دانش، بینش</p></div></div><div class="mast-note">روایت روشن‌تر از جهان پیرامون</div></div></header>
-<nav><div class="wrap nav"><a href="#home">خانه</a><a href="#latest">تازه‌ترین مطالب</a><a href="#topics">موضوعات</a><a href="#about">درباره رسانه</a><a href="#contact">ارتباط</a></div></nav>
+<nav><div class="wrap nav"><a href="#home">خانه</a><a href="#latest">مطالب</a><a href="#archive">آرشیو و دسته‌بندی</a><a href="#topics">موضوعات</a><a href="#about">درباره رسانه</a><a href="#contact">ارتباط</a></div></nav>
 <main class="wrap" id="home">
 <div class="hero-layout"><section class="hero"><span class="eyebrow">به رسانه محمدمهدی حمزه‌ای خوش آمدید</span><h2>برای فهم بهتر<br>جهانی که در آن زندگی می‌کنیم</h2><p>پایگاهی برای مطالعه و بررسی موضوعات روز در حوزه‌های آموزش، جامعه، اقتصاد، تاریخ، فرهنگ و فناوری؛ با تأکید بر دقت، شفافیت منابع و تفکیک خبر از تحلیل.</p><a class="button" href="#latest">مطالعه مطالب</a></section><aside class="profile"><img src="profile.jpg" alt="تصویر معرفی محمدمهدی حمزه‌ای"><div><h3>محمدمهدی حمزه‌ای</h3><p>مدیر و گردآورنده رسانه</p></div></aside></div>
 <div class="title" id="latest"><h2>مطالب منتخب تحریریه</h2></div>
 <div class="tools"><p>مقاله‌ها و راهنماهای آموزشی؛ مطالب خبری پس از راستی‌آزمایی منتشر می‌شوند.</p><input id="search" type="search" placeholder="جست‌وجو در عنوان و متن مطالب…" aria-label="جست‌وجو در مطالب"></div>
+<div class="filterbar" id="filterbar" aria-label="فیلتر موضوعی مطالب"><button class="filter active" data-filter="all">همه مطالب</button></div>
+<div class="archive-summary" id="archive"><div><strong id="resultCount">۱۲</strong><span>مطلب در آرشیو فعلی</span></div><div><strong>موضوعی</strong><span>فیلتر بر اساس حوزه محتوایی</span></div><div><strong>قابل توسعه</strong><span>افزودن آرشیو ماهانه با ثبت تاریخ انتشار</span></div></div>
 <div class="grid" id="articles">
 <article class="card"><span class="tag">سواد رسانه‌ای</span><h3>پیش از بازنشر یک خبر چه چیزهایی را بررسی کنیم؟</h3><p>منبع اولیه، تاریخ انتشار، شواهد و تأیید مستقل را بررسی کنید. میان خبر، تحلیل و نظر تفاوت بگذارید و در صورت ابهام از بازنشر شتاب‌زده خودداری کنید.</p><div class="meta">راهنمای کاربردی · محتوای آموزشی</div></article>
 <article class="card"><span class="tag">یادگیری</span><h3>چگونه مطالعه را به یادگیری ماندگار تبدیل کنیم؟</h3><p>پس از مطالعه، کتاب را ببندید و نکته‌ها را از حافظه بازگو کنید. با پرسش‌سازی، تمرین و مرور فاصله‌دار، میزان یادگیری را بسنجید.</p><div class="meta">آموزش و مهارت‌های فردی</div></article>
@@ -56,7 +59,7 @@ footer{background:#0a192a;color:#d7e0e9;padding:21px 0;font-size:12px}footer .wr
 <article class="card"><span class="tag">محیط زیست</span><h3>توسعه پایدار چه معنایی دارد؟</h3><p>توسعه پایدار به تصمیم‌هایی توجه دارد که نیازهای امروز را پاسخ دهند، بی‌آنکه توان نسل‌های آینده برای تأمین نیازهایشان تضعیف شود. ابعاد اقتصادی، اجتماعی و زیست‌محیطی آن به یکدیگر وابسته‌اند.</p><div class="meta">محیط زیست و توسعه</div></article>
 </div>
 <p class="empty" id="empty" hidden>مطلبی با این عبارت پیدا نشد. عبارت دیگری را امتحان کنید.</p>
-<div class="title" id="topics"><h2>موضوعات رسانه</h2></div>
+<div class="title" id="topics"><h2>راهنمای حوزه‌های محتوایی</h2></div>
 <div class="categories"><div class="cat"><b>ایران و جهان</b><span>خبرها و تحولات با ارجاع به منابع</span></div><div class="cat"><b>سیاست و دیپلماسی</b><span>گزارش و توضیح زمینه رویدادها</span></div><div class="cat"><b>اقتصاد</b><span>مفاهیم و سواد اقتصادی</span></div><div class="cat"><b>علم و فناوری</b><span>دانش و نوآوری‌های تازه</span></div><div class="cat"><b>آموزش</b><span>یادگیری و مهارت‌های مطالعه</span></div><div class="cat"><b>فرهنگ و تاریخ</b><span>ادبیات، میراث و تاریخ‌پژوهی</span></div><div class="cat"><b>جامعه</b><span>مسائل اجتماعی و شهروندی</span></div><div class="cat"><b>رسانه</b><span>خبرخوانی و تفکر نقادانه</span></div><div class="cat"><b>اقتصاد</b><span>مفاهیم اقتصادی و سواد مالی</span></div><div class="cat"><b>حقوق شهروندی</b><span>قانون، حقوق و مسئولیت‌ها</span></div><div class="cat"><b>محیط زیست</b><span>منابع طبیعی و توسعه پایدار</span></div><div class="cat"><b>کتاب و اندیشه</b><span>مطالعه، نقد و معرفی کتاب</span></div></div>
 
 <section class="about" id="editorial" style="background:#fff;border:1px solid var(--line)">
@@ -68,7 +71,12 @@ footer{background:#0a192a;color:#d7e0e9;padding:21px 0;font-size:12px}footer .wr
 <footer id="contact"><div class="wrap"><span>© <span id="year"></span> رسانه محمدمهدی حمزه‌ای</span><span><a href="#editorial">اصول انتشار</a> · انتشار مسئولانه و شفاف</span></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-const input=document.getElementById('search'),cards=[...document.querySelectorAll('#articles .card')],empty=document.getElementById('empty');
-input.addEventListener('input',()=>{const q=input.value.trim().toLocaleLowerCase('fa');let visible=0;cards.forEach(c=>{const show=c.innerText.toLocaleLowerCase('fa').includes(q);c.hidden=!show;if(show)visible++});empty.hidden=visible!==0});
+const input=document.getElementById('search'),cards=[...document.querySelectorAll('#articles .card')],empty=document.getElementById('empty'),bar=document.getElementById('filterbar'),count=document.getElementById('resultCount');
+let activeFilter='all';
+const categories=[...new Set(cards.map(card=>card.querySelector('.tag')?.textContent.trim()).filter(Boolean))];
+categories.forEach(category=>{const b=document.createElement('button');b.className='filter';b.type='button';b.dataset.filter=category;b.textContent=category;bar.appendChild(b)});
+function applyFilters(){const q=input.value.trim().toLocaleLowerCase('fa');let visible=0;cards.forEach(card=>{const category=card.querySelector('.tag')?.textContent.trim()||'';const matchCategory=activeFilter==='all'||category===activeFilter;const matchSearch=card.innerText.toLocaleLowerCase('fa').includes(q);const show=matchCategory&&matchSearch;card.hidden=!show;if(show)visible++});empty.hidden=visible!==0;count.textContent=visible}
+bar.addEventListener('click',event=>{const button=event.target.closest('button[data-filter]');if(!button)return;activeFilter=button.dataset.filter;bar.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===button));applyFilters()});
+input.addEventListener('input',applyFilters);applyFilters();
 </script>
 </body></html>
