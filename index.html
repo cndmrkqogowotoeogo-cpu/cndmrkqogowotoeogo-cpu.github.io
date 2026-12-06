@@ -48,7 +48,13 @@ body.dark .dialog-close{background:#263449;color:#fff}.dialog h2{font-size:21px;
 @media(max-width:650px){.theme-toggle{width:36px;height:36px}.dialog{padding:20px}}
 @media print{.utility,.header,.nav-wrap,.ticker,.toolbar,.filters,.mobile-nav,#toTop,footer{display:none!important}body{background:#fff}.article{break-inside:avoid;box-shadow:none}}
 </style>
-</head>
+<style>
+.image-viewer{position:fixed;inset:0;z-index:99999;background:rgba(5,10,20,.92);display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(7px)}
+.image-viewer.open{display:flex}.image-viewer img{max-width:min(1100px,94vw);max-height:86vh;object-fit:contain;border-radius:12px;box-shadow:0 20px 70px #0008}
+.image-viewer button{position:absolute;top:18px;left:18px;width:42px;height:42px;border:1px solid #ffffff55;border-radius:50%;background:#172235;color:#fff;font-size:25px;cursor:pointer}
+img[data-zoomable="true"]{cursor:zoom-in}
+.image-hint{font-size:10px;color:var(--muted);margin-top:5px}
+</style></head>
 <body>
 <div class="utility"><div class="container"><span>رسانه مستقلِ دانش و آگاهی</span><span>یک نگاه دقیق‌تر؛ یک انتخاب آگاهانه‌تر</span></div></div>
 <header class="header"><div class="container head"><a class="identity" href="/" aria-label="صفحه اصلی رسانه"><span class="logo">ح</span><span><strong>رسانه محمدمهدی حمزه‌ای</strong><small>خبر، دانش، بینش</small></span></a><div class="head-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر پوسته" title="تغییر حالت روشن و تاریک">☾</button><a class="head-link" href="about.html">درباره رسانه</a><a class="head-link primary" href="contact.html">ارتباط با ما ←</a></div></div></header>
@@ -108,4 +114,11 @@ setTheme(localStorage.getItem(themeKey)==='dark');$('#themeToggle').addEventList
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 $('#year').textContent=new Date().getFullYear();const top=$('#toTop');addEventListener('scroll',()=>top.classList.toggle('show',scrollY>450),{passive:true});top.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 </script>
-</body></html>
+<script>
+(()=>{const placeholder='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700"><rect width="1200" height="700" fill="#e8edf4"/><path d="M0 560L300 300l190 170 190-230 520 390v70H0z" fill="#c6d2e2"/><circle cx="920" cy="170" r="65" fill="#d9b66f"/><text x="600" y="630" text-anchor="middle" font-family="sans-serif" font-size="32" fill="#52627a">رسانه محمدمهدی حمزه‌ای</text></svg>');
+const viewer=document.createElement('div');viewer.className='image-viewer';viewer.setAttribute('role','dialog');viewer.setAttribute('aria-modal','true');viewer.setAttribute('aria-label','نمایش تصویر بزرگ');viewer.innerHTML='<button type="button" aria-label="بستن تصویر">×</button><img alt="">';document.body.append(viewer);
+const big=viewer.querySelector('img'),close=()=>{viewer.classList.remove('open');big.removeAttribute('src');document.body.style.overflow='';};
+viewer.querySelector('button').addEventListener('click',close);viewer.addEventListener('click',e=>{if(e.target===viewer)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.querySelectorAll('img').forEach(img=>{img.dataset.zoomable='true';img.addEventListener('error',()=>{if(img.src!==placeholder)img.src=placeholder},{once:true});img.addEventListener('click',()=>{if(!img.complete||img.naturalWidth===0)return;big.src=img.currentSrc||img.src;big.alt=img.alt||'تصویر بزرگ‌شده';viewer.classList.add('open');document.body.style.overflow='hidden';viewer.querySelector('button').focus()});});
+})();
+</script></body></html>
