@@ -15,13 +15,13 @@ a{text-decoration:none;color:inherit}.wrap{width:min(1240px,96%);margin:auto}
 .topline{background:#041d3b;color:#fff;font-size:.82rem;padding:7px 0}.topline .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .masthead{background:linear-gradient(90deg,#d9e8f7,#fff 55%,#e8f0f8);border-bottom:5px solid var(--navy);position:relative;overflow:hidden}
 .mast{min-height:145px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 10px}
-.logo{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--gold);font-size:3rem;font-weight:900;box-shadow:0 6px 20px #06264b30}
+.logo{width:100px;height:100px;border-radius:50%;object-fit:cover;object-position:center 25%;border:3px solid var(--gold);box-shadow:0 6px 20px #06264b30}
 .mast h1{font-size:clamp(1.7rem,4vw,3rem);color:var(--navy);margin:0;font-weight:900}.mast p{margin:5px 0 0;color:#233f60;font-weight:700;font-size:1.1rem}
 .navbar{background:var(--navy);color:white;box-shadow:0 5px 15px #09284a20}.nav{display:flex;align-items:center;gap:0;min-height:55px;flex-wrap:wrap}.nav a{padding:12px 19px;font-weight:700}.nav a:hover,.nav a.active{background:var(--blue)}
 main{padding:18px 0 35px}.lead-layout{display:grid;grid-template-columns: minmax(0,1fr) 340px;gap:16px}
 .hero{min-height:390px;border-radius:14px;overflow:hidden;background:linear-gradient(110deg,#0b315d 0%,#06264b 100%);color:#fff;display:grid;grid-template-columns:.82fr 1.18fr;box-shadow:0 5px 18px #09284a20}
 .portrait{min-height:390px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#31577b,#0b294a 70%);border-left:1px solid #ffffff20}
-.portrait .monogram{width:205px;height:250px;border:2px solid #d5b66d;border-radius:100px 100px 24px 24px;display:grid;place-items:center;background:linear-gradient(145deg,#294967,#0a1e35);color:#f2cf70;font-size:5rem;font-weight:900;box-shadow:0 20px 40px #0005}
+.portrait img{width:100%;height:100%;min-height:390px;object-fit:cover;object-position:center 24%;display:block}
 .hero-copy{padding:45px 35px;align-self:center}.welcome{display:inline-block;background:#1265bd;padding:5px 15px;border-radius:30px;font-size:.88rem}.hero h2{font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.5;margin:18px 0 8px}.hero h2 span{color:var(--gold)}.hero p{color:#e0e9f4;font-size:1.05rem}.button{display:inline-block;background:var(--gold);color:#142238;padding:10px 24px;border-radius:28px;font-weight:900;margin-top:12px}
 .panel,.category,.about{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 12px #0b315d10}
 .panel h3{margin:0;background:var(--navy);color:#fff;padding:12px 17px;border-radius:12px 12px 0 0;font-size:1.08rem}
@@ -34,15 +34,15 @@ section.more{margin-top:32px}.section-title{display:flex;align-items:center;gap:
 .ticker{background:var(--navy);color:white;padding:13px 0;margin-top:32px}.ticker b{color:var(--gold);margin-left:15px}
 footer{text-align:center;padding:20px;color:#6b7b8d;font-size:.88rem}
 @media(max-width:900px){.lead-layout{grid-template-columns:1fr}.lower{grid-template-columns:repeat(2,1fr)}.about{grid-column:span 2}.hero{grid-template-columns:.7fr 1.3fr}}
-@media(max-width:600px){.mast{min-height:110px}.logo{width:65px;height:65px;font-size:2rem}.mast p{font-size:.85rem}.nav a{padding:9px 11px;font-size:.85rem}.hero{grid-template-columns:1fr}.portrait{min-height:180px;grid-row:1}.portrait .monogram{width:115px;height:140px;font-size:3rem}.hero-copy{padding:22px}.lower{grid-template-columns:1fr 1fr}.news-grid{grid-template-columns:1fr}.topline{font-size:.72rem}}
+@media(max-width:600px){.mast{min-height:110px}.logo{width:65px;height:65px;font-size:2rem}.mast p{font-size:.85rem}.nav a{padding:9px 11px;font-size:.85rem}.hero{grid-template-columns:1fr}.portrait{min-height:180px;grid-row:1}.portrait img{min-height:260px;max-height:340px;object-position:center 22%}.hero-copy{padding:22px}.lower{grid-template-columns:1fr 1fr}.news-grid{grid-template-columns:1fr}.topline{font-size:.72rem}}
 </style></head>
 <body>
 <div class="topline"><div class="wrap"><span>رسانه شخصی | آگاهی، دانایی، آینده‌ای روشن‌تر</span><span>وب‌سایت شخصی | آموزش، فرهنگ و دانستنی‌ها</span></div></div>
-<header class="masthead"><div class="wrap mast"><div><h1>رسانه محمدمهدی حمزه‌لویی</h1><p>آگاهی، دانایی، آینده‌ای روشن‌تر</p></div><div class="logo" aria-label="نشان رسانه">مـ</div></div></header>
+<header class="masthead"><div class="wrap mast"><div><h1>رسانه محمدمهدی حمزه‌لویی</h1><p>آگاهی، دانایی، آینده‌ای روشن‌تر</p></div><img class="logo" src="profile.jpg" alt="پرتره محمدمهدی حمزه‌لویی" loading="eager"></div></header>
 <div class="navbar"><nav class="wrap nav"><a class="active" href="#home">صفحه اصلی</a><a href="#news">اخبار</a><a href="#learning">آموزش</a><a href="#knowledge">دانستنی‌ها</a><a href="#about">درباره من</a><a href="#contact">تماس با ما</a></nav></div>
 <main class="wrap" id="home">
 <div class="lead-layout">
-<section class="hero"><div class="portrait"><div class="monogram">مـ</div></div><div class="hero-copy"><span class="welcome">به وب‌سایت ما خوش آمدید</span><h2>رسانه محمدمهدی حمزه‌لویی<br><span>منبعی برای آگاهی و دانایی</span></h2><p>در این رسانه، تازه‌ترین مطالب آموزشی، دانستنی‌های فرهنگی و اجتماعی و گزیده‌ای از خبرها را دنبال کنید.</p><a class="button" href="#news">بیشتر بدانید ←</a></div></section>
+<section class="hero"><div class="portrait"><img src="profile.jpg" alt="پرتره محمدمهدی حمزه‌لویی"></div><div class="hero-copy"><span class="welcome">به وب‌سایت ما خوش آمدید</span><h2>رسانه محمدمهدی حمزه‌لویی<br><span>منبعی برای آگاهی و دانایی</span></h2><p>در این رسانه، تازه‌ترین مطالب آموزشی، دانستنی‌های فرهنگی و اجتماعی و گزیده‌ای از خبرها را دنبال کنید.</p><a class="button" href="#news">بیشتر بدانید ←</a></div></section>
 <aside class="panel"><h3>منتخب مطالب</h3><div class="news-list">
 <div class="news-item"><strong>گفت‌وگوهای منطقه‌ای ایران و کشورهای خلیج فارس</strong><small>بخش دیپلماسی</small></div>
 <div class="news-item"><strong>تحولات سیاسی و آرایش احزاب در منطقه</strong><small>بخش سیاست</small></div>
