@@ -1,1 +1,20 @@
-{"name":"رسانه محمدمهدی حمزه‌ای","short_name":"رسانه حمزه‌ای","description":"رسانه آموزشی، فرهنگی و اجتماعی","lang":"fa","dir":"rtl","start_url":"/","scope":"/","display":"standalone","background_color":"#f3f5f7","theme_color":"#10243d","icons":[]}
+{
+  "name": "رسانه محمدمهدی حمزه‌ای",
+  "short_name": "رسانه حمزه‌ای",
+  "description": "رسانه آموزشی، فرهنگی و اجتماعی؛ خبر، دانش، بینش",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c1422",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
