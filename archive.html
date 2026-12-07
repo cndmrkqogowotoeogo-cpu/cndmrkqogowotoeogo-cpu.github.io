@@ -34,13 +34,15 @@
 <button type="button" class="archive-filter" data-filter="science" aria-pressed="false">علم</button>
 <button type="button" class="archive-filter" data-filter="environment" aria-pressed="false">محیط زیست</button>
 <button type="button" class="archive-filter" data-filter="world" aria-pressed="false">ایران و جهان</button>
-</div><p id="archive-status" class="archive-status" role="status" aria-live="polite">۸ موضوع در آرشیو</p></section><div class="cards"><a class="card" data-category="education" href="education.html"><b>آموزش و یادگیری</b><span>روش مطالعه، یادگیری و مهارت‌های فردی</span></a><a class="card" data-category="technology" href="technology.html"><b>فناوری و امنیت دیجیتال</b><span>هوش مصنوعی، اینترنت و امنیت حساب‌ها</span></a><a class="card" data-category="society" href="society.html"><b>جامعه و حقوق شهروندی</b><span>مسائل اجتماعی، قانون و مشارکت</span></a><a class="card" data-category="culture" href="culture.html"><b>تاریخ و فرهنگ</b><span>میراث فرهنگی، تاریخ و کتاب</span></a><a class="card" data-category="economy" href="economy.html"><b>اقتصاد و سواد مالی</b><span>مفاهیم اقتصادی و زندگی روزمره</span></a><a class="card" data-category="science" href="science.html"><b>علم و تفکر نقادانه</b><span>روش علمی، شواهد و تحلیل</span></a><a class="card" data-category="environment" href="environment.html"><b>محیط زیست</b><span>منابع طبیعی و توسعه پایدار</span></a><a class="card" data-category="world" href="world.html"><b>ایران و جهان</b><span>شناخت رویدادها و زمینه‌های بین‌المللی</span></a></div><h2>روش استفاده از آرشیو</h2><p>برای یافتن یک موضوع، ابتدا حوزه مرتبط را انتخاب کنید. در صفحات موضوعی، مطالب بر اساس عنوان و موضوع مرتب شده‌اند. تاریخ انتشار برای مطالبی که زمان‌مند هستند باید جداگانه درج شود؛ مطالب آموزشی الزاماً خبر روز نیستند.</p></article></main><footer><div class="wrap"><span>© 2026 رسانه محمدمهدی حمزه‌ای</span><span><a href="editorial.html">اصول تحریریه</a> · <a href="contact.html">ارتباط</a> · <a href="archive.html">آرشیو</a></span></div></footer><script>
+</div><p id="archive-status" class="archive-status" role="status" aria-live="polite">۸ موضوع در آرشیو</p></section><div class="cards"><a class="card" data-category="education" href="education.html"><b>آموزش و یادگیری</b><span>روش مطالعه، یادگیری و مهارت‌های فردی</span></a><a class="card" data-category="technology" href="technology.html"><b>فناوری و امنیت دیجیتال</b><span>هوش مصنوعی، اینترنت و امنیت حساب‌ها</span></a><a class="card" data-category="society" href="society.html"><b>جامعه و حقوق شهروندی</b><span>مسائل اجتماعی، قانون و مشارکت</span></a><a class="card" data-category="culture" href="culture.html"><b>تاریخ و فرهنگ</b><span>میراث فرهنگی، تاریخ و کتاب</span></a><a class="card" data-category="economy" href="economy.html"><b>اقتصاد و سواد مالی</b><span>مفاهیم اقتصادی و زندگی روزمره</span></a><a class="card" data-category="science" href="science.html"><b>علم و تفکر نقادانه</b><span>روش علمی، شواهد و تحلیل</span></a><a class="card" data-category="environment" href="environment.html"><b>محیط زیست</b><span>منابع طبیعی و توسعه پایدار</span></a><a class="card" data-category="world" href="world.html"><b>ایران و جهان</b><span>شناخت رویدادها و زمینه‌های بین‌المللی</span></a></div>
+<p id="archive-empty" class="archive-status" role="status" hidden>موضوعی با این عبارت پیدا نشد. عبارت دیگری جست‌وجو کنید یا فیلترها را پاک کنید.</p><h2>روش استفاده از آرشیو</h2><p>برای یافتن یک موضوع، ابتدا حوزه مرتبط را انتخاب کنید. در صفحات موضوعی، مطالب بر اساس عنوان و موضوع مرتب شده‌اند. تاریخ انتشار برای مطالبی که زمان‌مند هستند باید جداگانه درج شود؛ مطالب آموزشی الزاماً خبر روز نیستند.</p></article></main><footer><div class="wrap"><span>© 2026 رسانه محمدمهدی حمزه‌ای</span><span><a href="editorial.html">اصول تحریریه</a> · <a href="contact.html">ارتباط</a> · <a href="archive.html">آرشیو</a></span></div></footer><script>
 (()=> {
  const input=document.getElementById('archive-search');
  const clear=document.getElementById('archive-clear');
  const cards=[...document.querySelectorAll('.cards .card')];
  const filters=[...document.querySelectorAll('.archive-filter')];
  const status=document.getElementById('archive-status');
+ const empty=document.getElementById('archive-empty');
  let active='all';
  function apply(){
    const q=input.value.trim().toLocaleLowerCase('fa');
@@ -54,6 +56,7 @@
      if(visible)count++;
    });
    status.textContent=count+' موضوع از '+cards.length+' موضوع نمایش داده می‌شود';
+   empty.hidden=count!==0;
  }
  filters.forEach(button=>button.addEventListener('click',()=>{
    active=button.dataset.filter;
