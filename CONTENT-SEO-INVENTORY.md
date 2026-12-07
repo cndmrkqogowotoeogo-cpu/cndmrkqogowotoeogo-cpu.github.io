@@ -43,3 +43,13 @@ Audit basis: source files fetched from the repository default branch. This is a 
 
 ## Migration rule
 Do not overwrite or delete the current production site during development. Implement the redesign in a separate branch, compare old and new content, test the result, and only then prepare a reviewed release.
+
+
+### نتیجه کنترل ساختاری صفحات نقشه سایت — ۷ دسامبر ۲۰۲۶
+- ۲۹ نشانی یکتا از نقشه سایت استخراج شد؛ نشانی تکراری یا مسیر 404 در فایل دیده نشد.
+- هر ۲۹ فایل متناظر در مخزن بررسی شد: هر صفحه دقیقاً یک H1، canonical و meta description دارد.
+- در صفحات بررسی‌شده، handlerهای رویداد inline مانند `onclick` پیدا نشد و پیوندی با `target="_blank"` بدون `noopener/noreferrer` مشاهده نشد.
+- فایل‌های HTML بررسی‌شده اسکریپت خارجی بارگذاری نمی‌کنند. فونت Vazirmatn از Google Fonts بارگیری می‌شود؛ این وابستگی بیرونی باید در تصمیم نهایی حریم خصوصی و عملکرد لحاظ شود.
+- RSS دارای ۹ آیتم است و هر آیتم title، link، guid و pubDate دارد.
+- این کنترل‌ها بررسی ایستای سورس‌اند؛ اعتبارسنجی رسمی XML/RSS و دسترسی زنده URLها انجام نشده است. تلاش برای بازکردن صفحه اصلی از ابزار مرور وب در این نوبت ناموفق بود، بنابراین وضعیت انتشار زنده یا هدرهای HTTP تأیید نمی‌شود.
+
