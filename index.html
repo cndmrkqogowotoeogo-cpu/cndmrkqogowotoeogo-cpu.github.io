@@ -47,6 +47,8 @@ body.dark .dialog-close{background:#263449;color:#fff}.dialog h2{font-size:21px;
 .toast{position:fixed;bottom:85px;right:50%;transform:translate(50%,12px);background:#101827;color:#fff;padding:9px 15px;border-radius:10px;font-size:11px;opacity:0;pointer-events:none;transition:.2s;z-index:80}.toast.show{opacity:1;transform:translate(50%,0)}
 @media(max-width:650px){.theme-toggle{width:36px;height:36px}.dialog{padding:20px}}
 @media print{.utility,.header,.nav-wrap,.ticker,.toolbar,.filters,.mobile-nav,#toTop,footer{display:none!important}body{background:#fff}.article{break-inside:avoid;box-shadow:none}}
+
+.skip-link{position:absolute;top:8px;right:8px;z-index:9999;padding:10px 16px;background:#111827;color:#fff;border-radius:8px;transform:translateY(-160%);transition:transform .15s ease}.skip-link:focus{transform:translateY(0);outline:3px solid #14b8a6;outline-offset:3px}@media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
 </style>
 <style>
 .image-viewer{position:fixed;inset:0;z-index:99999;background:rgba(5,10,20,.92);display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(7px)}
@@ -55,7 +57,7 @@ body.dark .dialog-close{background:#263449;color:#fff}.dialog h2{font-size:21px;
 img[data-zoomable="true"]{cursor:zoom-in}
 .image-hint{font-size:10px;color:var(--muted);margin-top:5px}
 </style></head>
-<body>
+<body><a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
 <div class="utility"><div class="container"><span>رسانه مستقلِ دانش و آگاهی</span><span>یک نگاه دقیق‌تر؛ یک انتخاب آگاهانه‌تر</span></div></div>
 <header class="header"><div class="container head"><a class="identity" href="/" aria-label="صفحه اصلی رسانه"><span class="logo">ح</span><span><strong>رسانه محمدمهدی حمزه‌ای</strong><small>خبر، دانش، بینش</small></span></a><div class="head-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر پوسته" title="تغییر حالت روشن و تاریک">☾</button><a class="head-link" href="about.html">درباره رسانه</a><a class="head-link primary" href="contact.html">ارتباط با ما ←</a></div></div></header>
 <div class="nav-wrap"><nav class="container nav" aria-label="ناوبری اصلی"><a class="active" href="#home">خانه</a><a href="#latest">تازه‌ترین مطالب</a><a href="#topics">موضوعات</a><a href="news.html">اخبار</a><a href="archive.html">آرشیو</a><a href="editorial.html">اصول تحریریه</a><a href="about.html">درباره ما</a><a href="english.html" lang="en">English</a></nav></div>
