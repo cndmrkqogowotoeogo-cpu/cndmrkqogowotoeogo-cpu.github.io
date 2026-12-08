@@ -119,6 +119,18 @@ footer{background:#081326}
 }
 @media(prefers-reduced-motion:reduce){.lead:before,.article,.side-story,.topic{transition:none!important}}
 
+
+/* Homepage visual depth and subtle animated image treatment */
+@keyframes homeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes homeShimmer{0%,100%{filter:drop-shadow(0 8px 12px #172b4b12)}50%{filter:drop-shadow(0 15px 20px #2456e82b)}}
+.thumb,.lead,.side-story{transform-style:preserve-3d;perspective:1000px}
+.thumb img,.side-story img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .65s}
+.thumb:hover img,.side-story:hover img{transform:perspective(900px) rotateY(-5deg) rotateX(3deg) scale(1.06);filter:saturate(1.12)}
+.lead:before{transform-origin:center;will-change:transform}
+@media(hover:none){.thumb:hover img,.side-story:hover img{transform:none;filter:none}}
+@media(prefers-reduced-motion:no-preference){.topic-icon{animation:homeFloat 7s ease-in-out infinite}.lead:before{animation:homeShimmer 10s ease-in-out infinite}}
+@media(prefers-reduced-motion:reduce){.topic-icon,.lead:before{animation:none}}
+
 </style>
 <style>
 .image-viewer{position:fixed;inset:0;z-index:99999;background:rgba(5,10,20,.92);display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(7px)}
