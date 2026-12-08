@@ -33,6 +33,61 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #d6a6
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature{grid-template-columns:1fr}.feature-art{min-height:180px}.feature-art b{font-size:62px}}
 @media(max-width:560px){.mast{height:69px}.brand{font-size:16px}.back{font-size:10px;padding:7px 9px}.nav{gap:20px}.nav a{font-size:11px}main{padding-top:18px}.intro{border-radius:18px}.intro p{font-size:12px}.toolbar{align-items:stretch;flex-direction:column}.count{align-self:flex-start}.grid{grid-template-columns:1fr;gap:11px}.card{display:grid;grid-template-columns:105px 1fr}.card-art{height:100%;min-height:150px}.card-body{padding:12px}.card h3{font-size:12px}.card p{font-size:10px}.feature-art{min-height:150px}.feature-copy{padding:18px}.feature h2{font-size:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+
+/* Editorial visual finish */
+:root{--blue:#2456d8;--gold:#e7bd72}
+body{background:linear-gradient(180deg,#f7f9fc 0,#f1f4f8 55%,#f7f9fc 100%)}
+.top{background:#071225}
+.mast{height:84px}
+.brand{letter-spacing:-.45px}
+.brand:before{content:"H";display:inline-grid;place-items:center;vertical-align:middle;margin-left:12px;width:43px;height:43px;border-radius:14px;color:#fff;font-size:19px;background:linear-gradient(145deg,#173b70,#3267df);box-shadow:0 8px 20px #2456d83b}
+.back{transition:.2s;border-color:#dbe3ee}.back:hover{background:#eef3ff;border-color:#b9c9f3;color:#214ec5}
+.nav a{transition:color .2s}
+.intro{min-height:290px;padding:clamp(28px,5vw,54px);background:radial-gradient(ellipse at 82% 25%,#31558b 0,transparent 35%),linear-gradient(115deg,#0a172b,#142b4b 62%,#1d3c68);border:1px solid #ffffff12}
+.intro:before{content:"NEWSROOM";position:absolute;direction:ltr;left:5%;bottom:-27px;font-size:clamp(58px,10vw,112px);font-weight:900;letter-spacing:5px;color:#ffffff09;line-height:1}
+.intro:after{width:320px;height:320px;left:6%;top:-120px;border-color:#e7bd7245;box-shadow:0 0 0 35px #ffffff08,0 0 0 78px #ffffff06,0 0 0 120px #ffffff04}
+.intro h1{position:relative;z-index:1;letter-spacing:-.8px}
+.intro p,.intro-bottom{position:relative;z-index:1}
+.pill{background:#ffffff0b;backdrop-filter:blur(4px)}
+.toolbar{margin-top:30px}
+.search input{box-shadow:0 6px 20px #10233b08}
+.filters button{transition:all .18s}
+.section-head{margin:22px 0 13px}
+.section-head h2{font-size:20px;letter-spacing:-.4px}
+.section-head h2:before{content:"";display:inline-block;width:4px;height:21px;border-radius:5px;background:var(--blue);vertical-align:-4px;margin-left:10px}
+.feature{grid-template-columns:1.05fr 1fr;border-radius:22px;box-shadow:0 18px 42px #10233b10;transition:transform .2s}
+.feature:hover{transform:translateY(-2px)}
+.feature-art{min-height:300px;background:radial-gradient(circle at 50% 50%,#3f72c9 0,#244b86 35%,#122644 72%);isolation:isolate}
+.feature-art:before{width:190px;height:190px;border:1px solid #e8c78485;box-shadow:0 0 0 18px #e8c78412,0 0 0 48px #ffffff08}
+.feature-art:after{width:275px;height:275px;border-color:#ffffff30;box-shadow:0 0 0 44px #ffffff06}
+.feature-art b{font-size:90px;font-weight:400;color:#f2d69f;text-shadow:0 8px 35px #0005}
+.feature-copy{padding:clamp(22px,4vw,40px)}
+.tag{display:inline-flex;align-items:center;gap:7px;color:#8a642c;background:#fff5e5;border-radius:30px;padding:4px 10px;width:max-content}
+.feature h2{font-size:clamp(20px,2.4vw,27px);line-height:1.75;letter-spacing:-.35px}
+.feature p{font-size:12px;line-height:2.2}
+.meta{gap:12px}
+.meta span+span:before{content:"•";margin-left:9px;color:#c5a36b}
+.read{border-radius:10px;padding:10px 16px;box-shadow:0 7px 17px #101c321b;transition:all .18s}
+.read:hover{transform:translateY(-2px);box-shadow:0 10px 22px #2456d82c}
+.grid{gap:17px}
+.card{border-radius:18px;box-shadow:0 10px 27px #10233b09;transition:transform .22s,box-shadow .22s,border-color .22s}
+.card:hover{transform:translateY(-5px);border-color:#cbd8ef;box-shadow:0 18px 36px #10233b15}
+.card-art{height:145px;position:relative;overflow:hidden;font-size:0}
+.card-art:before,.card-art:after{content:"";position:absolute;border:1px solid #ffffff55;border-radius:50%;width:115px;height:115px;right:calc(50% - 58px);top:15px;box-shadow:0 0 0 16px #ffffff0d,0 0 0 34px #ffffff09}
+.card-art:after{width:8px;height:8px;background:#ffffffd9;border:0;top:68px;right:calc(50% - 4px);box-shadow:0 0 0 13px #ffffff25,0 0 0 29px #ffffff15}
+.card:nth-child(2) .card-art{background:radial-gradient(circle at 70% 20%,#5478bc,#182b4b 70%)}
+.card:nth-child(3) .card-art{background:radial-gradient(circle at 70% 20%,#c79a5a,#4c3a25 70%)}
+.card-body{padding:18px}
+.card h3{font-size:14px;line-height:1.95}
+.card p{font-size:11px;line-height:2.15}
+.card .tag{font-size:9px}
+.card .read{margin-top:15px}
+.editorial-note{border-right-color:#d5a34f;background:linear-gradient(110deg,#edf2f8,#e6edf7);padding:17px 20px}
+footer{margin-top:15px}
+@media(max-width:800px){.feature{grid-template-columns:1fr}.feature-art{min-height:210px}.card-art{height:125px}}
+@media(max-width:560px){.mast{height:72px}.brand:before{width:37px;height:37px;font-size:16px;margin-left:8px}.intro{min-height:280px}.intro:before{font-size:62px;left:2%}.intro:after{width:230px;height:230px}.feature-art{min-height:165px}.feature-art b{font-size:70px}.card{grid-template-columns:112px 1fr}.card-art{min-height:100%}.card-body{padding:13px}.card h3{font-size:12px}.card .meta{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.feature,.card,.read,.back{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -47,14 +102,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #d6a6
 <div class="filters" role="group" aria-label="فیلتر موضوع خبر"><button class="active" data-filter="all" aria-pressed="true">همه خبرها</button><button data-filter="جامعه و فناوری" aria-pressed="false">جامعه و فناوری</button><button data-filter="جهان و دیپلماسی" aria-pressed="false">جهان و دیپلماسی</button><button data-filter="علم و محیط زیست" aria-pressed="false">علم و محیط زیست</button></div>
 <section aria-labelledby="latest-title"><div class="section-head"><h2 id="latest-title">تازه‌ترین گزارش</h2><span>بر پایه تاریخ انتشار مطالب موجود</span></div>
 <article class="feature" data-category="جامعه و فناوری" data-search="استرالیا متا شبکه اجتماعی حساب افراد زیر ۱۶ سال محدودیت سنی">
-<div class="feature-art" aria-hidden="true"><b>◎</b></div><div class="feature-copy"><span class="tag">جامعه و فناوری · گزارش منتخب</span><h2>استرالیا: متا از حذف بیش از ۱.۵ میلیون حساب کاربری افراد زیر ۱۶ سال خبر داد</h2><p>گزارش رویترز درباره اجرای محدودیت سنی شبکه‌های اجتماعی در استرالیا؛ همراه با توضیح تفاوت میان تعداد حساب‌ها و تعداد افراد.</p><div class="meta"><span>۶ دسامبر ۲۰۲۶</span><span>منبع: Reuters</span></div><a class="read" href="news-australia-social-media.html">خواندن گزارش کامل ←</a></div>
+<div class="feature-art" aria-hidden="true"><b>◉</b></div><div class="feature-copy"><span class="tag">جامعه و فناوری · گزارش منتخب</span><h2>استرالیا: متا از حذف بیش از ۱.۵ میلیون حساب کاربری افراد زیر ۱۶ سال خبر داد</h2><p>گزارش رویترز درباره اجرای محدودیت سنی شبکه‌های اجتماعی در استرالیا؛ همراه با توضیح تفاوت میان تعداد حساب‌ها و تعداد افراد.</p><div class="meta"><span>۶ دسامبر ۲۰۲۶</span><span>منبع: Reuters</span></div><a class="read" href="news-australia-social-media.html">خواندن گزارش کامل ←</a></div>
 </article></section>
 <section aria-labelledby="all-news-title"><div class="section-head"><h2 id="all-news-title">گزارش‌های دیگر</h2><span>آرشیو خبرهای منتشرشده</span></div>
 <div class="grid" id="newsGrid">
 <article class="card" data-category="جهان و دیپلماسی" data-search="سازمان ملل دبیرکل آنتونیو گوترش شورای امنیت انتخاب">
-<div class="card-art" aria-hidden="true">◉</div><div class="card-body"><span class="tag">جهان و دیپلماسی</span><h3>فرایند انتخاب دبیرکل بعدی سازمان ملل همچنان بدون توافق نهایی است</h3><p>مروری بر رایزنی‌های شورای امنیت و مراحل انتخاب دبیرکل بعدی سازمان ملل.</p><div class="meta"><span>۴ دسامبر ۲۰۲۶</span><span>منبع: AP</span></div><a class="read" href="news-un-secretary-general.html">خواندن گزارش ←</a></div></article>
+<div class="card-art" aria-hidden="true"></div><div class="card-body"><span class="tag">جهان و دیپلماسی</span><h3>فرایند انتخاب دبیرکل بعدی سازمان ملل همچنان بدون توافق نهایی است</h3><p>مروری بر رایزنی‌های شورای امنیت و مراحل انتخاب دبیرکل بعدی سازمان ملل.</p><div class="meta"><span>۴ دسامبر ۲۰۲۶</span><span>منبع: AP</span></div><a class="read" href="news-un-secretary-general.html">خواندن گزارش ←</a></div></article>
 <article class="card" data-category="علم و محیط زیست" data-search="بازیافت PVC پلاستیک روان کننده ویرجینیا تک پژوهش">
-<div class="card-art" aria-hidden="true">♧</div><div class="card-body"><span class="tag">علم و محیط زیست</span><h3>پژوهشگران روشی برای تبدیل PVC دورریختنی به ماده اولیه روان‌کننده‌ها معرفی کردند</h3><p>درباره یک روش آزمایشگاهی بازیافت پیشرفته و محدودیت‌های مسیر تجاری‌سازی آن.</p><div class="meta"><span>۲۷ نوامبر ۲۰۲۶</span><span>منبع: Virginia Tech / ScienceDaily</span></div><a class="read" href="news-pvc-recycling.html">خواندن گزارش ←</a></div></article>
+<div class="card-art" aria-hidden="true"></div><div class="card-body"><span class="tag">علم و محیط زیست</span><h3>پژوهشگران روشی برای تبدیل PVC دورریختنی به ماده اولیه روان‌کننده‌ها معرفی کردند</h3><p>درباره یک روش آزمایشگاهی بازیافت پیشرفته و محدودیت‌های مسیر تجاری‌سازی آن.</p><div class="meta"><span>۲۷ نوامبر ۲۰۲۶</span><span>منبع: Virginia Tech / ScienceDaily</span></div><a class="read" href="news-pvc-recycling.html">خواندن گزارش ←</a></div></article>
 </div><div class="empty" id="empty">خبری با این عبارت یا در این دسته پیدا نشد.</div></section>
 <div class="editorial-note"><b>یادداشت تحریریه:</b> خبرهای این صفحه به‌صورت دستی و پس از بررسی منبع منتشر می‌شوند؛ این صفحه در حال حاضر خبرخوان خودکار و به‌روزرسانی لحظه‌ای ندارد. تاریخ و منبع هر گزارش در صفحه همان خبر درج شده است.</div>
 </main>
