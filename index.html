@@ -284,6 +284,35 @@ body{background:linear-gradient(180deg,#f8f7f2 0%,#f2f4f8 58%,#f8f7f2 100%)}
 footer{background:#081326}
 @media(max-width:650px){.lead{min-height:400px}.lead:after{width:190px;height:190px;right:3%;top:6%}.lead h1{font-size:29px}}
 </style>
+<style id="editorial-redesign-2026">
+/* 2026 editorial redesign: clear hierarchy and stronger identity */
+.standards{display:grid;grid-template-columns:.82fr 1.5fr;gap:clamp(22px,5vw,70px);align-items:center;margin:38px 0 12px;padding:clamp(22px,4vw,42px);border:1px solid #dfe5ef;border-radius:26px;background:linear-gradient(125deg,#fff 0%,#f4f7fc 68%,#edf2fb 100%);box-shadow:0 18px 48px #1325440b}
+.standards-heading>span{display:inline-block;color:#315eea;font-size:11px;font-weight:900;letter-spacing:.3px;margin-bottom:8px}
+.standards-heading h2{font-size:clamp(24px,3vw,34px);line-height:1.55;margin:0 0 8px;font-weight:900;letter-spacing:-.8px}
+.standards-heading h2 em{font-style:normal;color:#315eea}
+.standards-heading p{font-size:12px;color:#6b7890;line-height:2.1;margin:0;max-width:330px}
+.standard-list{border-top:1px solid #e3e8f0}
+.standard-item{display:grid;grid-template-columns:42px 1fr 30px;align-items:center;gap:14px;padding:16px 3px;border-bottom:1px solid #e3e8f0}
+.standard-no{font-size:11px;color:#9aa7ba;font-weight:900;direction:ltr}
+.standard-item b{font-size:13px;color:#17243a}
+.standard-item p{font-size:11px;color:#758196;margin:2px 0 0;line-height:1.9}
+.standard-symbol{display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:#eaf0ff;color:#315eea;font-size:17px}
+.lead{min-height:455px}
+.lead-content{max-width:720px}
+.lead h1{text-wrap:balance;letter-spacing:-1px}
+.side-story{grid-template-columns:40% 1fr}
+.side-story img{min-height:100%;filter:saturate(.88)}
+.section-head{padding-bottom:10px;border-bottom:1px solid #e1e7f0}
+.section-head>a{padding:7px 11px;border:1px solid #dce4f2;border-radius:9px;background:#fff}
+.article{display:flex;flex-direction:column}
+.article-body{display:flex;flex:1;flex-direction:column}
+.article-body h3{letter-spacing:-.2px}
+.article-foot{margin-top:auto}
+.topic{min-height:128px;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:800px){.standards{grid-template-columns:1fr;gap:18px}.standards-heading p{max-width:600px}}
+@media(max-width:650px){.standards{margin-top:24px;padding:20px;border-radius:19px}.standard-item{grid-template-columns:30px 1fr 27px;gap:10px;padding:13px 0}.standard-item b{font-size:12px}.standard-item p{font-size:10px}.lead{min-height:400px}.side-story{grid-template-columns:1fr;grid-template-rows:110px 1fr}}
+@media(prefers-reduced-motion:reduce){.standard-item,.standards{transition:none!important}}
+</style>
 </head>
 <body><a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
 <div class="utility"><div class="container"><span>رسانه مستقلِ دانش و آگاهی</span><span>یک نگاه دقیق‌تر؛ یک انتخاب آگاهانه‌تر</span></div></div>
@@ -297,6 +326,14 @@ footer{background:#081326}
 <a class="side-story" href="#latest"><img src="/assets/images/active-learning.svg?v=3" alt="دفتر یادداشت و مطالعه" fetchpriority="high"><div class="side-copy"><span class="label">یادگیری و مهارت</span><h2>یادگیری عمیق؛ فراتر از حفظ کردن مطالب</h2><p>چند راهکار برای مطالعه مؤثرتر</p></div></a>
 <a class="side-story" href="#latest"><img src="/assets/images/ai-verification.svg?v=3" alt="فناوری و ارتباطات دیجیتال"><div class="side-copy"><span class="label">فناوری و رسانه</span><h2>در عصر اطلاعات، چگونه دقیق‌تر انتخاب کنیم؟</h2><p>نگاهی به سواد رسانه‌ای و تفکر نقادانه</p></div></a>
 </div></section>
+<section class="standards" aria-label="رویکرد رسانه">
+  <div class="standards-heading"><span>چطور محتوا را می‌خوانیم؟</span><h2>اطلاعاتِ بیشتر،<br><em>فهمِ روشن‌تر.</em></h2><p>هدف این رسانه فقط انتشار مطلب نیست؛ کمک به دیدن زمینه‌ها، سنجیدن ادعاها و رسیدن به برداشتی دقیق‌تر است.</p></div>
+  <div class="standard-list">
+    <article class="standard-item"><span class="standard-no">01</span><div><b>منبع را بررسی کن</b><p>هر ادعا باید تا حد امکان به منبع و شواهد قابل پیگیری متصل باشد.</p></div><span class="standard-symbol">↗</span></article>
+    <article class="standard-item"><span class="standard-no">02</span><div><b>زمینه را بشناس</b><p>هیچ رویدادی جدا از زمان، شرایط و عوامل اثرگذار آن فهمیده نمی‌شود.</p></div><span class="standard-symbol">◌</span></article>
+    <article class="standard-item"><span class="standard-no">03</span><div><b>با نگاه نقادانه بخوان</b><p>میان واقعیت، تحلیل و نظر تفاوت بگذار و برای پرسیدن آماده باش.</p></div><span class="standard-symbol">⌁</span></article>
+  </div>
+</section>
 <section id="latest"><div class="section-head"><div class="section-title"><i></i><h2>آخرین مطالب رسانه</h2></div><a href="archive.html">مشاهده آرشیو ←</a></div>
 <div class="toolbar"><label class="searchbox"><input id="search" type="search" placeholder="جست‌وجو در مطالب..." aria-label="جست‌وجو در مطالب"></label><button class="saved-toggle" id="savedOnly" aria-pressed="false">♡ ذخیره‌شده‌ها</button></div>
 <div class="filters" id="filters" role="group" aria-label="فیلتر موضوعی مطالب"><button class="filter active" data-filter="all" aria-pressed="true">همه مطالب</button></div>
