@@ -108,6 +108,30 @@ header,nav{background:rgba(255,255,255,.96);backdrop-filter:blur(14px)}
 footer{background:#081326}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #d7a85d;outline-offset:3px}
 @media(max-width:560px){.mast{height:73px}.intro{min-height:295px}.intro:before{font-size:62px}.feature-art{min-height:180px}.card-art{height:100%}}
 </style>
+<style id="newsroom-redesign-2026">
+/* Newsroom hierarchy refinement */
+.intro{min-height:330px;display:flex;flex-direction:column;justify-content:center}
+.intro h1{max-width:780px;font-size:clamp(32px,5.2vw,52px);line-height:1.42}
+.intro p{font-size:14px;line-height:2.15}
+.toolbar{margin-top:32px}
+.filters button{padding:9px 16px}
+.feature{grid-template-columns:1.08fr .92fr;min-height:330px}
+.feature-art{min-height:330px}
+.feature-copy{padding:clamp(25px,4vw,44px)}
+.feature h2{font-size:clamp(21px,2.7vw,30px);line-height:1.7}
+.feature p{font-size:13px;line-height:2.2}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{min-height:260px}
+.card-art{height:170px}
+.card-body{padding:21px}
+.card h3{font-size:16px;line-height:1.9}
+.card p{font-size:12px}
+.editorial-note{margin-top:30px;padding:20px 23px;font-size:12px}
+.section-head{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.empty{padding:44px}
+@media(max-width:800px){.feature{grid-template-columns:1fr}.feature-art{min-height:210px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.intro{min-height:300px}.intro h1{font-size:29px}.intro p{font-size:12px}.feature-art{min-height:170px}.grid{grid-template-columns:1fr}.card{display:grid;grid-template-columns:118px 1fr;min-height:0}.card-art{height:100%;min-height:165px}.card-body{padding:14px}.card h3{font-size:13px}.card p{font-size:10px}.editorial-note{padding:15px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main-content">رفتن به محتوای اصلی</a>
