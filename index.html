@@ -93,7 +93,7 @@ img[data-zoomable="true"]{cursor:zoom-in}
 </div></section>
 <section id="latest"><div class="section-head"><div class="section-title"><i></i><h2>آخرین مطالب رسانه</h2></div><a href="archive.html">مشاهده آرشیو ←</a></div>
 <div class="toolbar"><label class="searchbox"><input id="search" type="search" placeholder="جست‌وجو در مطالب..." aria-label="جست‌وجو در مطالب"></label><button class="saved-toggle" id="savedOnly" aria-pressed="false">♡ ذخیره‌شده‌ها</button></div>
-<div class="filters" id="filters"><button class="filter active" data-filter="all">همه مطالب</button></div>
+<div class="filters" id="filters" role="group" aria-label="فیلتر موضوعی مطالب"><button class="filter active" data-filter="all" aria-pressed="true">همه مطالب</button></div>
 <div class="articles" id="articles">
 <article class="article"><div class="thumb"><img loading="lazy" src="/assets/images/active-learning.svg?v=3" alt="دفتر و ابزار مطالعه"><span class="label">یادگیری</span></div><div class="article-body"><h3><a href="/articles/active-learning.html">چگونه مطالعه را به یادگیری ماندگار تبدیل کنیم؟</a></h3><p>با بازیابی فعال، پرسش‌سازی و مرور فاصله‌دار، از مطالعه‌ای عمیق‌تر و مؤثرتر بهره ببریم.</p><div class="article-foot"><span>راهنمای آموزشی</span><button class="save" type="button" aria-pressed="false">♡ ذخیره</button></div></div></article>
 <article class="article"><div class="thumb"><img loading="lazy" src="/assets/images/ai-verification.svg?v=3" alt="تصویر زمین از فضا"><span class="label">علم و فناوری</span></div><div class="article-body"><h3><a href="/articles/ai-verification.html">هوش مصنوعی؛ فرصت‌ها و ضرورت راستی‌آزمایی</a></h3><p>ابزارهای هوشمند می‌توانند کمک‌کننده باشند؛ اما پاسخ‌های مهم باید با منابع معتبر سنجیده شوند.</p><div class="article-foot"><span>دانش و فناوری</span><button class="save" type="button" aria-pressed="false">♡ ذخیره</button></div></div></article>
@@ -118,10 +118,10 @@ const $=s=>document.querySelector(s),cards=[...document.querySelectorAll('.artic
 const getSaved=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return[]}};
 let active='all';
 const cats=[...new Set(cards.map(c=>c.querySelector('.label').textContent.trim()))];
-cats.forEach(c=>{const b=document.createElement('button');b.className='filter';b.dataset.filter=c;b.textContent=c;filters.append(b)});
+cats.forEach(c=>{const b=document.createElement('button');b.className='filter';b.dataset.filter=c;b.setAttribute('aria-pressed','false');b.textContent=c;filters.append(b)});
 cards.forEach((card,i)=>{card.dataset.key='story-'+i;const b=card.querySelector('.save');const update=()=>{const on=getSaved().includes(card.dataset.key);b.setAttribute('aria-pressed',String(on));b.textContent=on?'♥ ذخیره شد':'♡ ذخیره'};update();b.addEventListener('click',()=>{let a=getSaved();a=a.includes(card.dataset.key)?a.filter(x=>x!==card.dataset.key):[...a,card.dataset.key];try{localStorage.setItem(key,JSON.stringify(a))}catch(e){showToast('ذخیره‌سازی در این مرورگر در دسترس نیست.');return}update();apply()})});
 function apply(){const q=search.value.trim().toLocaleLowerCase('fa'),only=savedBtn.getAttribute('aria-pressed')==='true';let n=0;cards.forEach(c=>{const match=(active==='all'||c.querySelector('.label').textContent.trim()===active)&&c.innerText.toLocaleLowerCase('fa').includes(q)&&(!only||getSaved().includes(c.dataset.key));c.hidden=!match;if(match)n++});empty.hidden=n!==0}
-filters.addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;active=b.dataset.filter;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));apply()});
+filters.addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;active=b.dataset.filter;filters.querySelectorAll('button').forEach(x=>{const selected=x===b;x.classList.toggle('active',selected);x.setAttribute('aria-pressed',String(selected))});apply()});
 search.addEventListener('input',apply);savedBtn.addEventListener('click',()=>{const on=savedBtn.getAttribute('aria-pressed')!=='true';savedBtn.setAttribute('aria-pressed',String(on));savedBtn.textContent=on?'نمایش همه مطالب':'♡ ذخیره‌شده‌ها';apply()});
 
 /* اتصال کارت‌ها به صفحه کامل هر مطلب */
