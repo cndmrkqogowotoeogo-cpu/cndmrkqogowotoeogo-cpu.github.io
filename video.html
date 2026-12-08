@@ -13,7 +13,7 @@ header{padding:58px 0 30px} .eyebrow{color:var(--accent);font-size:12px;letter-s
 .card{margin:24px 0 36px;padding:clamp(16px,3vw,30px);background:linear-gradient(145deg,#122b36,#0c1c25);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 70px #0005}
 .player{position:relative;width:100%;aspect-ratio:16/9;background:#02090d;border-radius:16px;overflow:hidden}.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 h2{font-size:23px;margin:24px 0 8px}.meta{color:var(--accent);font-size:13px}.desc{color:var(--muted);margin:8px 0 0}.notice{margin-top:20px;padding:14px 16px;border-right:3px solid var(--accent);background:#ffffff08;color:#c5d5d8;border-radius:8px;font-size:13px}
-footer{padding:25px 0 38px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.back{display:inline-block;margin-top:24px;padding:9px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none}
+footer{padding:25px 0 38px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.back,.action{display:inline-block;margin:18px 8px 0 0;padding:9px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:transparent;color:var(--text);font:inherit;cursor:pointer}.action:hover,.back:hover{border-color:var(--accent);color:var(--accent)}.topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.topic{font-size:12px;color:var(--accent);border:1px solid #8ed8c255;border-radius:30px;padding:4px 11px}
 @media(max-width:600px){header{padding-top:38px}.card{border-radius:16px}.player{border-radius:10px}}
 </style>
 </head>
@@ -26,7 +26,7 @@ footer{padding:25px 0 38px;border-top:1px solid var(--line);color:var(--muted);f
 <h2>One Earth</h2><div class="meta">مستند کوتاه محیط‌زیستی · Romain Pennes</div>
 <p class="desc">روایتی تصویری درباره زمین، اثر فعالیت انسان بر طبیعت و ضرورت توجه به آینده محیط‌زیست.</p>
 <div class="notice">این ویدئو از پخش‌کننده رسمی یوتیوب نمایش داده می‌شود. حقوق اثر متعلق به سازنده آن است؛ برای مشاهده نسخه اصلی یا اطلاعات بیشتر، از صفحه صاحب اثر بازدید کنید.</div>
-<a class="back" href="https://www.youtube.com/watch?v=QQYgCxu988s" target="_blank" rel="noopener noreferrer">مشاهده نسخه اصلی در یوتیوب ↗</a>
+<div class="topics" aria-label="موضوعات ویدئو"><span class="topic">محیط‌زیست</span><span class="topic">آینده زمین</span><span class="topic">آگاهی عمومی</span></div>\n<a class="back" href="https://www.youtube.com/watch?v=QQYgCxu988s" target="_blank" rel="noopener noreferrer">مشاهده نسخه اصلی در یوتیوب ↗</a> <button class="action" id="shareVideo" type="button">اشتراک‌گذاری صفحه</button> <button class="action" id="copyVideo" type="button">کپی پیوند صفحه</button><span id="shareStatus" role="status" aria-live="polite" style="display:block;color:var(--accent);font-size:12px;margin-top:10px"></span>
 </article>
 </main>
 <footer><div class="wrap">© رسانه محمدمهدی حمزه‌ای · انتشار مسئولانه و شفاف</div></footer>
