@@ -68,6 +68,14 @@
    apply();
  }));
  input.addEventListener('input',apply);
+ document.addEventListener('keydown',event=>{
+   if(event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!event.altKey){
+     const target=event.target;
+     if(target instanceof HTMLElement&&!target.isContentEditable&&!/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)){
+       event.preventDefault();input.focus();
+     }
+   }
+ });
  input.addEventListener('keydown',event=>{if(event.key==='Escape'&&(input.value||active!=='all')){event.preventDefault();clear.click();}});
  clear.addEventListener('click',()=>{input.value='';active='all';filters.forEach(item=>{const selected=item.dataset.filter==='all';item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected));});apply();input.focus();});
  apply();
