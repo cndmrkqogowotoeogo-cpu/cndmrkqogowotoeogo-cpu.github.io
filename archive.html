@@ -68,6 +68,7 @@
    apply();
  }));
  input.addEventListener('input',apply);
+ input.addEventListener('keydown',event=>{if(event.key==='Escape'&&(input.value||active!=='all')){event.preventDefault();clear.click();}});
  clear.addEventListener('click',()=>{input.value='';active='all';filters.forEach(item=>{const selected=item.dataset.filter==='all';item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected));});apply();input.focus();});
  apply();
 })();
