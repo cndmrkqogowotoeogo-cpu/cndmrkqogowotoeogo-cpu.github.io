@@ -137,15 +137,140 @@ img[data-zoomable="true"]{cursor:zoom-in}
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="رسانه محمدمهدی حمزه‌ای | خبر، دانش، بینش">
   <meta name="twitter:description" content="رسانه محمدمهدی حمزه‌ای؛ خبر، دانش، بینش. محتوای آموزشی، فرهنگی، اجتماعی و فناوری با رویکردی دقیق و مسئولانه.">
+<style>
+/* بازطراحی یکپارچه صفحه نخست */
+:root{--ink:#17243a;--paper:#f4f6f9;--line:#e1e6ee;--navy:#101c32;--blue:#2456d8;--gold:#e6bd77;--teal:#4dd2c0;--shadow:0 18px 48px #0b19300e}
+body{background:var(--paper)}
+.utility{background:#0b1528;color:#b8c5d8}
+.utility .container{height:32px;letter-spacing:.1px}
+.header{background:#fff;border-bottom:1px solid #e6eaf0}
+.head{height:82px}
+.logo{background:linear-gradient(145deg,#132541,#2854b4);border-radius:16px;box-shadow:0 8px 20px #173a7a28}
+.identity strong{font-size:19px;letter-spacing:-.6px}
+.nav-wrap{background:#fff}
+.nav{gap:28px}
+.nav a{font-size:13px;font-weight:600}
+.nav a.active:after,.nav a:hover:after{height:3px;background:#2456d8}
+main{padding-top:25px}
+.ticker{min-height:54px;border:1px solid #e3e8ef;border-radius:13px;background:#fff;box-shadow:0 7px 22px #12203a07;padding:10px 15px}
+.ticker b{background:#fff1d9;color:#79531b;border-radius:8px;padding:5px 11px}
+.ticker span{font-size:12px}
+.ticker .ticker-mark{margin-right:auto;color:#8b96a8;font-size:9px;letter-spacing:1.2px;direction:ltr}
+.hero-grid{grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);gap:18px}
+.lead{min-height:440px;border-radius:25px;background:radial-gradient(circle at 78% 27%,#294b77 0,transparent 34%),linear-gradient(135deg,#10213b 0%,#101b2f 58%,#0b1729 100%);box-shadow:0 22px 50px #10213b24;isolation:isolate}
+.lead:before{inset:0;background:linear-gradient(90deg,transparent 30%,#0c182b55 100%);opacity:1;z-index:-1}
+.lead:after{content:"";position:absolute;z-index:-1;width:340px;height:340px;border:1px solid #8ce5dc45;border-radius:50%;right:9%;top:9%;box-shadow:0 0 0 32px #8ce5dc0c,0 0 0 72px #8ce5dc09,0 0 0 115px #8ce5dc06}
+.lead-content{position:relative;z-index:1;padding:clamp(28px,4.2vw,48px);max-width:740px}
+.kicker{font-size:12px;color:#7ce1d4;letter-spacing:.1px}
+.kicker:before{background:#e8c17d;box-shadow:0 0 0 5px #e8c17d20}
+.lead h1{font-size:clamp(31px,4vw,48px);line-height:1.5;max-width:650px;margin:17px 0 12px;letter-spacing:-1px}
+.lead p{font-size:14px;line-height:2.2;color:#c5d1e2;max-width:550px;margin-bottom:23px}
+.read-link{background:#f4f7fb;color:#14233b;border-radius:11px;padding:12px 18px;font-size:13px;box-shadow:0 9px 24px #0002}
+.read-link b{color:#2456d8}
+.side-stories{gap:15px}
+.side-story{min-height:210px;border-radius:18px;grid-template-columns:39% 1fr;border:1px solid #e2e8f0;box-shadow:0 10px 30px #15233b09}
+.side-story img{background:#e8eef8}
+.side-copy{padding:17px}
+.label{font-size:10px;letter-spacing:.1px}
+.side-copy h2{font-size:15px;line-height:1.9;margin:8px 0}
+.side-copy p{font-size:11px;line-height:1.9}
+.section-head{margin:39px 0 17px}
+.section-title{gap:12px}
+.section-title i{width:5px;height:27px;background:#2456d8;border-radius:9px}
+.section-title h2{font-size:21px;letter-spacing:-.3px}
+.section-head>a{font-size:12px}
+.toolbar{margin-bottom:14px}
+.searchbox input{border-radius:12px;background:#fff;border-color:#e0e6ef;padding:12px 43px 12px 14px}
+.saved-toggle{border-radius:12px;padding:11px 15px}
+.filters{gap:8px;padding-bottom:16px}
+.filter{border-color:#e1e6ee;background:#fff;border-radius:9px;padding:8px 14px;font-weight:600}
+.filter.active,.filter:hover{background:#142746;border-color:#142746;color:#fff}
+.articles{gap:17px}
+.article{border-radius:17px;border-color:#e4e9f0;box-shadow:0 10px 28px #15233b08}
+.thumb{height:178px;background:#e8edf5}
+.article-body{padding:16px 17px}
+.article h3{font-size:15px;line-height:1.9}
+.article p{font-size:11px;line-height:2.1}
+.article-foot{border-color:#edf0f4}
+.detail-btn{background:#edf2ff;color:#254dce;border-radius:8px;padding:6px 10px}
+.topic-grid{gap:12px}
+.topic{border-radius:15px;padding:16px 13px;border-color:#e2e8f0}
+.topic .topic-icon{background:#edf2ff;color:#2856c8;border-radius:12px}
+.topic b{font-size:13px}
+.editorial{margin-top:34px;border-radius:19px;background:linear-gradient(115deg,#101d33,#1b3559);padding:26px 28px}
+.editorial h2{font-size:18px}
+.editorial p{font-size:12px;line-height:2.1}
+.editorial a{border-radius:10px;padding:10px 15px}
+footer{background:#0a1426}
+.mobile-nav{border-top:1px solid #e3e8ef;box-shadow:0 -8px 28px #1018270b}
+.mobile-nav a.active{color:#2456d8}
+#toTop{background:#2456d8}
+body.dark{--paper:#0b1423;--ink:#edf2fa;--line:#27364c;background:#0b1423}
+body.dark .header,body.dark .nav-wrap{background:#111e31;border-color:#27364c}
+body.dark .ticker,body.dark .side-story,body.dark .article,body.dark .topic,body.dark .searchbox input,body.dark .saved-toggle,body.dark .filter,body.dark .mobile-nav{background:#111e31;color:#edf2fa;border-color:#27364c}
+body.dark .side-copy p,body.dark .article p,body.dark .article-foot,body.dark .nav a,body.dark .topic small{color:#aab8cc}
+body.dark .lead{background:radial-gradient(circle at 78% 27%,#294b77 0,transparent 34%),linear-gradient(135deg,#0c1a30,#101b2f 58%,#091321)}
+body.dark .editorial{background:#080f1c}
+body.dark .detail-btn{background:#1d3157;color:#c7d6ff}
+:focus-visible{outline:3px solid #e6bd77!important;outline-offset:3px}
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr}
+ .lead{min-height:390px}
+ .side-stories{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ .side-story{grid-template-columns:1fr;grid-template-rows:125px 1fr;min-height:0}
+ .side-copy{padding:14px}
+}
+@media(max-width:650px){
+ .utility .container{height:29px}
+ .head{height:72px}
+ .identity strong{font-size:16px}
+ .logo{width:43px;height:43px}
+ .nav{gap:21px}
+ .nav a{font-size:12px}
+ main{padding-top:17px}
+ .ticker{min-height:48px;padding:8px 10px;gap:8px}
+ .ticker b{font-size:10px}
+ .ticker span{font-size:10px}
+ .ticker .ticker-mark{display:none}
+ .lead{min-height:380px;border-radius:20px}
+ .lead:after{width:230px;height:230px;right:4%;top:12%;box-shadow:0 0 0 22px #8ce5dc0c,0 0 0 48px #8ce5dc09,0 0 0 78px #8ce5dc06}
+ .lead-content{padding:24px}
+ .lead h1{font-size:29px;line-height:1.55;margin-top:16px}
+ .lead p{font-size:12px;line-height:2.15}
+ .read-link{font-size:12px;padding:11px 15px}
+ .side-stories{gap:10px}
+ .side-story{grid-template-rows:105px 1fr;border-radius:14px}
+ .side-copy{padding:11px}
+ .side-copy h2{font-size:12px;line-height:1.8}
+ .side-copy p{display:none}
+ .section-head{margin:30px 0 13px}
+ .section-title h2{font-size:18px}
+ .articles{gap:11px}
+ .thumb{height:125px}
+ .article{border-radius:14px}
+ .article-body{padding:11px}
+ .article h3{font-size:12px;line-height:1.8}
+ .article p{font-size:10px}
+ .article-foot{font-size:9px}
+ .detail-btn{font-size:9px;padding:5px 7px}
+ .topic-grid{gap:8px}
+ .topic{padding:12px 9px;border-radius:13px}
+ .topic b{font-size:11px}
+ .editorial{padding:19px;border-radius:16px;gap:14px}
+ .editorial h2{font-size:16px}
+ .editorial p{font-size:11px}
+}
+@media(max-width:390px){.lead h1{font-size:26px}.side-copy h2{font-size:11px}}
+</style>
 </head>
 <body><a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
 <div class="utility"><div class="container"><span>رسانه مستقلِ دانش و آگاهی</span><span>یک نگاه دقیق‌تر؛ یک انتخاب آگاهانه‌تر</span></div></div>
 <header class="header"><div class="container head"><a class="identity" href="/" aria-label="صفحه اصلی رسانه"><span class="logo">ح</span><span><strong>رسانه محمدمهدی حمزه‌ای</strong><small>خبر، دانش، بینش</small></span></a><div class="head-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر پوسته" title="تغییر حالت روشن و تاریک">☾</button><a class="head-link" href="about.html">درباره رسانه</a><a class="head-link primary" href="contact.html">ارتباط با ما ←</a></div></div></header>
-<div class="nav-wrap"><nav class="container nav" aria-label="ناوبری اصلی"><a class="active" href="#home">خانه</a><a href="#latest">تازه‌ترین مطالب</a><a href="#topics">موضوعات</a><a href="news.html">اخبار</a><a href="archive.html">آرشیو</a><a href="editorial.html">اصول تحریریه</a><a href="about.html">درباره ما</a><a href="english.html" lang="en">English</a></nav></div>
-<main class="container" id="home main-content">
-<div class="ticker"><b>از تحریریه</b><span>این صفحه مجموعه‌ای از مطالب آموزشی و تحلیلی است؛ خبرهای روز تنها همراه با منبع و تاریخ انتشار منتشر می‌شوند.</span></div>
+<div class="nav-wrap"><nav class="container nav" aria-label="ناوبری اصلی"><a class="active" href="#main-content">خانه</a><a href="#latest">تازه‌ترین مطالب</a><a href="#topics">موضوعات</a><a href="news.html">اخبار</a><a href="archive.html">آرشیو</a><a href="editorial.html">اصول تحریریه</a><a href="about.html">درباره ما</a><a href="english.html" lang="en">English</a></nav></div>
+<main class="container" id="main-content">
+<div class="ticker"><b>یادداشت تحریریه</b><span>خبر را از تحلیل جدا می‌کنیم؛ برای هر ادعا دنبال منبع، زمینه و شواهد می‌گردیم.</span><span class="ticker-mark">HAMZAEI MEDIA&nbsp; / &nbsp;01</span></div>
 <section class="hero-grid" aria-label="مطالب برجسته">
-<a class="lead" href="#latest"><div class="lead-content"><span class="kicker">نگاهی فراتر از تیترها</span><h1>دانستن، آغازِ<br>آگاهانه‌تر دیدن است.</h1><p>در میان انبوه اطلاعات، به سراغ پرسش‌های مهم برویم؛ با مطالعه، بررسی منابع و گفت‌وگویی مسئولانه.</p><span class="read-link">کشف مطالب رسانه <b>←</b></span></div></a>
+<a class="lead" href="#latest"><div class="lead-content"><span class="kicker">نگاهی فراتر از تیترها</span><h1>دانستن، آغازِ<br>آگاهانه‌تر دیدن است.</h1><p>در میان انبوه اطلاعات، با پرسش‌گری، بررسی منابع و نگاه چندجانبه به موضوعات آموزشی، اجتماعی و فناوری نزدیک شویم.</p><span class="read-link">مطالعه تازه‌ترین مطالب <b>←</b></span></div></a>
 <div class="side-stories">
 <a class="side-story" href="#latest"><img src="/assets/images/active-learning.svg?v=3" alt="دفتر یادداشت و مطالعه" fetchpriority="high"><div class="side-copy"><span class="label">یادگیری و مهارت</span><h2>یادگیری عمیق؛ فراتر از حفظ کردن مطالب</h2><p>چند راهکار برای مطالعه مؤثرتر</p></div></a>
 <a class="side-story" href="#latest"><img src="/assets/images/ai-verification.svg?v=3" alt="فناوری و ارتباطات دیجیتال"><div class="side-copy"><span class="label">فناوری و رسانه</span><h2>در عصر اطلاعات، چگونه دقیق‌تر انتخاب کنیم؟</h2><p>نگاهی به سواد رسانه‌ای و تفکر نقادانه</p></div></a>
@@ -170,7 +295,7 @@ img[data-zoomable="true"]{cursor:zoom-in}
 <section class="editorial"><div><h2>اعتماد، با شفافیت ساخته می‌شود.</h2><p>در این رسانه تلاش می‌کنیم میان خبر، تحلیل و محتوای آموزشی تفاوت روشن بگذاریم؛ منابع را معرفی کنیم و در صورت بروز خطا، اصلاحیه منتشر کنیم.</p></div><a href="editorial.html">اصول تحریریه ←</a></section>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div><button id="toTop" type="button" aria-label="بازگشت به بالای صفحه">↑</button>
-<nav class="mobile-nav" aria-label="ناوبری موبایل"><a class="active" href="#home"><span>⌂</span>خانه</a><a href="#latest"><span>▤</span>مطالب</a><a href="#topics"><span>◫</span>موضوعات</a><a href="archive.html"><span>▦</span>آرشیو</a><a href="about.html"><span>◉</span>درباره</a></nav>
+<nav class="mobile-nav" aria-label="ناوبری موبایل"><a class="active" href="#main-content"><span>⌂</span>خانه</a><a href="#latest"><span>▤</span>مطالب</a><a href="#topics"><span>◫</span>موضوعات</a><a href="archive.html"><span>▦</span>آرشیو</a><a href="about.html"><span>◉</span>درباره</a></nav>
 <footer><div class="container footer-row"><div><div class="footer-brand">رسانه محمدمهدی حمزه‌ای</div><div>خبر، دانش، بینش · انتشار مسئولانه و شفاف</div></div><div class="footer-links"><a href="about.html">درباره</a><a href="contact.html">ارتباط</a><a href="privacy.html">حریم خصوصی</a><a href="editorial.html">اصول انتشار</a><a href="terms.html">شرایط استفاده</a></div><span>© <span id="year"></span> تمامی حقوق محفوظ است.</span></div></footer>
 <script>
 const $=s=>document.querySelector(s),cards=[...document.querySelectorAll('.article')],filters=$('#filters'),search=$('#search'),empty=$('#empty'),savedBtn=$('#savedOnly'),key='mediaSavedArticles';
