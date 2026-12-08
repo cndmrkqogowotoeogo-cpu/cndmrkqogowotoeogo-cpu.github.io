@@ -60,6 +60,65 @@ body.dark .dialog-close{background:#263449;color:#fff}.dialog h2{font-size:21px;
 a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #14b8a6;outline-offset:3px}
 
 .article-body h3 a{color:inherit;text-decoration:none}.article-body h3 a:hover{text-decoration:underline;text-decoration-color:#635BFF;text-underline-offset:4px}.article-body h3 a:focus-visible{outline:3px solid #14B8A6;outline-offset:4px;border-radius:3px}
+
+/* انتشار طراحی بصری تازه — دسامبر ۲۰۲۶ */
+:root{--ink:#17243a;--paper:#f2f5fa;--line:#e1e7f0;--navy:#101c32;--blue:#315eea;--gold:#e7bd72;--radius:22px;--shadow:0 16px 42px #15233b12}
+body{background:radial-gradient(ellipse at 85% 0%,#e6edff 0,transparent 32%),var(--paper)}
+.utility{background:#081326}
+.header{background:rgba(255,255,255,.94);backdrop-filter:blur(14px)}
+.head{height:92px}
+.logo{width:54px;height:54px;border-radius:18px;background:linear-gradient(145deg,#172b4c,#4775e8);box-shadow:0 10px 24px #315eea38}
+.identity strong{font-size:20px;letter-spacing:-.7px}
+.nav-wrap{background:rgba(255,255,255,.92)}
+.nav{gap:29px}
+.nav a{font-size:13px}
+main{padding-top:30px}
+.ticker{border-radius:14px;box-shadow:0 7px 22px #17243a08;padding:10px 15px}
+.ticker b{background:#fff0d4;color:#805719}
+.hero-grid{gap:20px}
+.lead{min-height:430px;border-radius:28px;box-shadow:0 22px 55px #101c3230}
+.lead:before{background:linear-gradient(0deg,#071326f5 0%,#0a1a3290 50%,#0a1a3210 100%),url('/assets/images/ai-verification.svg?v=5') center/cover}
+.lead-content{padding:clamp(26px,4.5vw,48px)}
+.lead h1{max-width:680px;font-size:clamp(29px,4.2vw,47px);line-height:1.48}
+.lead p{font-size:14px;line-height:2.1}
+.read-link{border-radius:12px;padding:11px 18px;box-shadow:0 8px 20px #0002}
+.side-stories{gap:20px}
+.side-story{border-radius:22px;box-shadow:0 12px 30px #15233b0c}
+.side-story img{background:#e8edfa}
+.side-copy{padding:19px}
+.side-copy h2{font-size:16px;line-height:1.85}
+.section-head{margin-top:42px;margin-bottom:18px}
+.section-title i{height:29px;width:5px;border-radius:8px}
+.section-title h2{font-size:21px}
+.searchbox input,.saved-toggle{border-radius:14px;padding-top:12px;padding-bottom:12px}
+.filter{padding:8px 16px}
+.filter.active,.filter:hover{background:#315eea;border-color:#315eea}
+.articles{gap:20px}
+.article{border-radius:21px;box-shadow:0 12px 30px #15233b0b}
+.thumb{height:190px}
+.article-body{padding:18px 19px 16px}
+.article h3{font-size:16px}
+.article p{font-size:12px}
+.topic-grid{gap:13px}
+.topic{border-radius:18px;padding:17px 14px}
+.topic .topic-icon{width:40px;height:40px;border-radius:13px}
+.editorial{border-radius:24px;padding:29px 32px;background:linear-gradient(120deg,#101c32,#1c3764)}
+footer{background:#081326}
+#toTop{border-radius:15px}
+:focus-visible{outline:3px solid #e7bd72!important;outline-offset:3px}
+@media(max-width:900px){.lead{min-height:390px}.side-stories{gap:13px}}
+@media(max-width:650px){
+ .head{height:76px}.identity strong{font-size:16px}.logo{width:45px;height:45px}
+ .nav{gap:22px}.lead{min-height:390px;border-radius:21px}
+ .lead h1{font-size:28px}.lead p{font-size:12px}
+ .side-story{border-radius:16px}.side-copy{padding:12px}
+ .side-copy h2{font-size:12px}.thumb{height:135px}
+ .article{border-radius:16px}.article-body{padding:12px}
+ .section-head{margin-top:32px}.section-title h2{font-size:18px}
+ .topic{border-radius:14px}.editorial{border-radius:18px;padding:20px}
+}
+@media(prefers-reduced-motion:reduce){.lead:before,.article,.side-story,.topic{transition:none!important}}
+
 </style>
 <style>
 .image-viewer{position:fixed;inset:0;z-index:99999;background:rgba(5,10,20,.92);display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(7px)}
