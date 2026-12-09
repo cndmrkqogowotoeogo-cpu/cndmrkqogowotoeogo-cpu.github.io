@@ -108,13 +108,13 @@ body:not(.about-page) :where(.thumb img, .cover, .category-hero img, .feature im
   border-radius: inherit;
 }
 @media (hover: none) {
-  :where(.thumb, .cover, .category-hero, .feature, .hero, .lead, .video-stage, figure):hover img:not(.profile-photo):not([data-no-depth]) {
+  body:not(.about-page) :where(.thumb, .cover, .category-hero, .feature, .hero, .lead, .video-stage, figure):hover img:not(.profile-photo):not([data-no-depth]) {
     transform: none;
     filter: drop-shadow(0 9px 13px rgba(13, 30, 55, .16));
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  :where(main, .wrap, .container, .content, .panel, .article, .cards, .grid, .feature, .hero, .lead, .thumb, .category-hero, .video-stage, figure) img:not(.profile-photo):not([data-no-depth]) {
+  body:not(.about-page) :where(main, .wrap, .container, .content, .panel, .article, .cards, .grid, .feature, .hero, .lead, .thumb, .category-hero, .video-stage, figure) img:not(.profile-photo):not([data-no-depth]) {
     transition: none !important;
     transform: none !important;
   }
