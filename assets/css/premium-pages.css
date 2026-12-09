@@ -65,3 +65,25 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 @media(hover:none){.thumb:hover img,.side-story:hover img,.cover:hover,.profile-photo:hover{transform:none;filter:none}}
 @media(prefers-reduced-motion:no-preference){.profile-photo{animation:visualFloat 6s ease-in-out infinite}.cover{animation:visualGlow 8s ease-in-out infinite}}
 @media(prefers-reduced-motion:reduce){.profile-photo,.cover{animation:none}}
+
+
+/* Shared 3D image motion — excluded from the About page */
+@keyframes siteImageMotion{
+  0%,100%{translate:0 0;filter:drop-shadow(0 7px 12px #14233b12)}
+  50%{translate:0 -3px;filter:drop-shadow(0 12px 17px #315eea24)}
+}
+body:not(.about-page) img{
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+  animation:siteImageMotion 8s ease-in-out infinite;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .55s;
+}
+@media(hover:hover){
+  body:not(.about-page) img:hover{
+    transform:perspective(1000px) rotateY(-4deg) rotateX(2deg) scale(1.025);
+    filter:saturate(1.1) drop-shadow(0 16px 20px #172b4b25);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.about-page) img{animation:none!important;transition:none!important}
+}
