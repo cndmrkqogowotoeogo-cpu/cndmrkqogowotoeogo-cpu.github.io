@@ -1,30 +1,44 @@
-/* Site-wide image depth layer — Phase 1 */
-:where(main, .wrap, .container, .content, .panel, .article, .cards, .grid, .feature, .hero, .lead, .thumb, .category-hero, .video-stage, figure) img:not(.profile-photo):not([data-no-depth]) {
+/* Phase 1 refresh: real depth + continuous, restrained motion on touch and desktop. */
+@keyframes editorialFloat {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+@keyframes editorialShadow {
+  0%,100% { filter: drop-shadow(0 10px 14px rgba(8,24,48,.18)); }
+  50% { filter: drop-shadow(0 17px 22px rgba(36,86,232,.23)); }
+}
+:where(main, .wrap, .container, .content, .panel, .article, .cards, .grid, .feature, .hero, .lead, .thumb, .category-hero, .video-stage, figure)
+img:not(.profile-photo):not([data-no-depth]) {
   transform-style: preserve-3d;
   backface-visibility: hidden;
-  filter: drop-shadow(0 9px 13px rgba(13, 30, 55, .16));
-  transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .55s ease;
+  transform-origin: center;
+  animation: editorialFloat 7s ease-in-out infinite;
+  transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .6s ease;
 }
 :where(.thumb, .cover, .category-hero, .feature, .hero, .lead, .video-stage, figure) {
-  perspective: 1100px;
+  perspective: 1200px;
   transform-style: preserve-3d;
 }
-:where(.thumb, .cover, .category-hero, .feature, .hero, .lead, .video-stage, figure):hover img:not(.profile-photo):not([data-no-depth]) {
-  transform: perspective(1000px) rotateX(2deg) rotateY(-3deg) translateZ(8px) scale(1.025);
-  filter: drop-shadow(0 17px 20px rgba(18, 39, 72, .24)) saturate(1.06);
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  :where(.thumb, .cover, .category-hero, .feature, .hero, .lead, .video-stage, figure):hover img:not(.profile-photo):not([data-no-depth]) {
+    transform: perspective(1000px) rotateX(3deg) rotateY(-5deg) translateZ(14px) scale(1.035);
+    filter: drop-shadow(0 22px 26px rgba(10,28,58,.28)) saturate(1.1);
+  }
 }
 :where(.thumb img, .cover, .category-hero img, .feature img, .hero img, .lead img, .video-stage img) {
   border-radius: inherit;
 }
-@media (hover: none) {
-  :where(.thumb, .cover, .category-hero, .feature, .hero, .lead, .video-stage, figure):hover img:not(.profile-photo):not([data-no-depth]) {
-    transform: none;
-    filter: drop-shadow(0 9px 13px rgba(13, 30, 55, .16));
+@media (max-width:700px) and (prefers-reduced-motion:no-preference) {
+  :where(.thumb, .feature, .category-hero, figure) img:not(.profile-photo):not([data-no-depth]) {
+    animation-duration: 8.5s;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  :where(main, .wrap, .container, .content, .panel, .article, .cards, .grid, .feature, .hero, .lead, .thumb, .category-hero, .video-stage, figure) img:not(.profile-photo):not([data-no-depth]) {
-    transition: none !important;
-    transform: none !important;
+@media (prefers-reduced-motion:reduce) {
+  :where(main, .wrap, .container, .content, .panel, .article, .cards, .grid, .feature, .hero, .lead, .thumb, .category-hero, .video-stage, figure)
+  img:not(.profile-photo):not([data-no-depth]) {
+    animation:none!important;
+    transition:none!important;
+    translate:none!important;
+    transform:none!important;
   }
 }
