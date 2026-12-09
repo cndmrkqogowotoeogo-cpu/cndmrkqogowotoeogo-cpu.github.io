@@ -90,21 +90,21 @@ body:not(.about-page) img{
 
 
 /* Site-wide image depth layer — Phase 1 */
-:where(main, .wrap, .container, .content, .panel, .article, .cards, .grid, .feature, .hero, .lead, .thumb, .category-hero, .video-stage, figure) img:not(.profile-photo):not([data-no-depth]) {
+body:not(.about-page) :where(main, .wrap, .container, .content, .panel, .article, .cards, .grid, .feature, .hero, .lead, .thumb, .category-hero, .video-stage, figure) img:not(.profile-photo):not([data-no-depth]) {
   transform-style: preserve-3d;
   backface-visibility: hidden;
   filter: drop-shadow(0 9px 13px rgba(13, 30, 55, .16));
   transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .55s ease;
 }
-:where(.thumb, .cover, .category-hero, .feature, .hero, .lead, .video-stage, figure) {
+body:not(.about-page) :where(.thumb, .cover, .category-hero, .feature, .hero, .lead, .video-stage, figure) {
   perspective: 1100px;
   transform-style: preserve-3d;
 }
-:where(.thumb, .cover, .category-hero, .feature, .hero, .lead, .video-stage, figure):hover img:not(.profile-photo):not([data-no-depth]) {
+body:not(.about-page) :where(.thumb, .cover, .category-hero, .feature, .hero, .lead, .video-stage, figure):hover img:not(.profile-photo):not([data-no-depth]) {
   transform: perspective(1000px) rotateX(2deg) rotateY(-3deg) translateZ(8px) scale(1.025);
   filter: drop-shadow(0 17px 20px rgba(18, 39, 72, .24)) saturate(1.06);
 }
-:where(.thumb img, .cover, .category-hero img, .feature img, .hero img, .lead img, .video-stage img) {
+body:not(.about-page) :where(.thumb img, .cover, .category-hero img, .feature img, .hero img, .lead img, .video-stage img) {
   border-radius: inherit;
 }
 @media (hover: none) {
