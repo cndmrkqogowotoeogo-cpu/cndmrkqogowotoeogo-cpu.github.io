@@ -28,6 +28,10 @@ header{padding:58px 0 30px} .eyebrow{color:var(--accent);font-size:12px;letter-s
 h2{font-size:23px;margin:24px 0 8px}.meta{color:var(--accent);font-size:13px}.desc{color:var(--muted);margin:8px 0 0}.notice{margin-top:20px;padding:14px 16px;border-right:3px solid var(--accent);background:#ffffff08;color:#c5d5d8;border-radius:8px;font-size:13px}
 footer{padding:25px 0 38px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.back,.action{display:inline-block;margin:18px 8px 0 0;padding:9px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:transparent;color:var(--text);font:inherit;cursor:pointer}.action:hover,.back:hover{border-color:var(--accent);color:var(--accent)}.topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.topic{font-size:12px;color:var(--accent);border:1px solid #8ed8c255;border-radius:30px;padding:4px 11px}
 @media(max-width:600px){header{padding-top:38px}.card{border-radius:16px}.player{border-radius:10px}}
+
+.more-videos{margin:42px 0 52px}.more-heading{margin:0 0 18px}.more-heading h2{font-size:clamp(22px,3vw,30px);margin:8px 0 4px}.more-heading p{margin:0;color:var(--muted);font-size:14px}.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.video-card{overflow:hidden;background:linear-gradient(145deg,#122b36,#0c1c25);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 48px #0003;transition:transform .25s,border-color .25s}.video-card:hover{transform:translateY(-4px);border-color:#5b8a8b}.video-card .player{border-radius:0;aspect-ratio:16/9}.video-card-copy{padding:17px 19px 20px}.video-card-copy h3{font-size:18px;margin:6px 0}.video-card-copy p{font-size:13px;color:var(--muted);margin:0 0 12px}.video-card-copy a{display:inline-block;color:var(--accent);font-size:12px;text-decoration:none}.video-credit{font-size:12px;color:var(--muted);margin-top:16px}.video-card .meta{font-size:11px}
+@media(max-width:680px){.video-grid{grid-template-columns:1fr}.video-card{border-radius:15px}.video-card-copy{padding:14px}}
+
 </style>
 </head>
 <body>
@@ -42,6 +46,25 @@ footer{padding:25px 0 38px;border-top:1px solid var(--line);color:var(--muted);f
 <div class="topics" aria-label="موضوعات ویدئو"><span class="topic">محیط‌زیست</span><span class="topic">آینده زمین</span><span class="topic">آگاهی عمومی</span></div>
 <a class="back" href="https://www.youtube.com/watch?v=QQYgCxu988s" target="_blank" rel="noopener noreferrer">مشاهده نسخه اصلی در یوتیوب ↗</a> <button class="action" id="shareVideo" type="button">اشتراک‌گذاری صفحه</button> <button class="action" id="copyVideo" type="button">کپی پیوند صفحه</button><span id="shareStatus" role="status" aria-live="polite" style="display:block;color:var(--accent);font-size:12px;margin-top:10px"></span>
 </article>
+
+<section class="more-videos" aria-labelledby="moreVideosTitle">
+ <div class="more-heading"><span class="eyebrow">MORE STORIES · VIDEO LIBRARY</span><h2 id="moreVideosTitle">ویدئوهای بیشتر</h2><p>چند روایت علمی و آموزشی از منابع شناخته‌شده؛ برای شروع پخش، دکمه هر ویدئو را انتخاب کنید.</p></div>
+ <div class="video-grid">
+  <article class="video-card">
+   <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/SN5-DnOHQmE?playsinline=1&rel=0" title="What Is the Greenhouse Effect? — NASA" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+   <div class="video-card-copy"><span class="meta">دانش و محیط‌زیست · NASA</span><h3>اثر گلخانه‌ای چیست؟</h3><p>آشنایی با نقش گازهای گلخانه‌ای در نگه‌داشت گرما و دمای زمین.</p><a href="https://www.youtube.com/watch?v=SN5-DnOHQmE" target="_blank" rel="noopener noreferrer">صفحه اصلی ویدئو ↗</a></div>
+  </article>
+  <article class="video-card">
+   <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/vH298zSCQzY?playsinline=1&rel=0" title="What's the Difference Between Weather and Climate? — NASA" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+   <div class="video-card-copy"><span class="meta">علم و شناخت زمین · NASA</span><h3>تفاوت آب‌وهوا و اقلیم چیست؟</h3><p>تفاوت وضعیت کوتاه‌مدت جو با الگوهای بلندمدت آب‌وهوایی.</p><a href="https://www.youtube.com/watch?v=vH298zSCQzY" target="_blank" rel="noopener noreferrer">صفحه اصلی ویدئو ↗</a></div>
+  </article>
+  <article class="video-card">
+   <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/h7PECxo5MSo?playsinline=1&rel=0" title="What is Climate Change and What Causes it? — Science Museum" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+   <div class="video-card-copy"><span class="meta">آموزش علمی · Science Museum</span><h3>تغییرات اقلیمی چیست و چه عواملی دارد؟</h3><p>روایتی تصویری و ساده درباره مفهوم تغییر اقلیم و علت‌های آن.</p><a href="https://www.youtube.com/watch?v=h7PECxo5MSo" target="_blank" rel="noopener noreferrer">صفحه اصلی ویدئو ↗</a></div>
+  </article>
+ </div>
+ <p class="video-credit">ویدئوها از پخش‌کننده‌های رسمی و با ذکر نام سازنده یا ناشر نمایش داده می‌شوند؛ حقوق هر اثر متعلق به صاحب آن است.</p>
+</section>
 </main>
 <footer><div class="wrap">© رسانه محمدمهدی حمزه‌ای · انتشار مسئولانه و شفاف</div></footer>
 <script>
