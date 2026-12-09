@@ -24,7 +24,7 @@ header{padding:34px 0 22px} .eyebrow{font-size:11px;letter-spacing:2px;color:var
 .reel:nth-child(3n+2) .visual{background:radial-gradient(circle at 50% 35%,#80663c 0,transparent 30%),linear-gradient(145deg,#403521,#10171c 74%)}
 .reel:nth-child(3n) .visual{background:radial-gradient(circle at 50% 35%,#42678e 0,transparent 30%),linear-gradient(145deg,#1d3554,#08131c 74%)}
 @keyframes orbit{to{transform:rotate(360deg) scale(1.04)}}
-.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:none}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:none;z-index:0}.credit{display:block;color:#b8c9ca;font-size:10px;margin-top:8px}.credit a{color:var(--mint);text-decoration:underline}
 .reel.has-video video{display:block}.reel.has-video .visual{display:none}
 .shade{position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#02090de8);pointer-events:none}
 .reel-copy{position:absolute;right:22px;left:22px;bottom:22px;z-index:2;max-width:82%}
@@ -57,9 +57,10 @@ footer{border-top:1px solid #ffffff16;padding:20px 0 30px;color:var(--muted);fon
 </nav>
 <div class="layout">
 <section class="feed" aria-label="فید ویدئوهای کوتاه">
-<article class="reel" data-category="school">
+<article class="reel has-video" data-category="school">
+<video controls playsinline muted preload="none" data-end="45" aria-label="ویدئوی آموزشی ویژگی‌های هیدروژن"><source src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Properties_of_Hydrogen_-_Chemistry_for_All_-_FuseSchool.webm" type="video/webm"></video>
 <div class="visual"><span class="visual-label">یادگیری در یک دقیقه</span><span class="symbol">📚</span></div>
-<div class="shade"></div><div class="reel-copy"><span class="badge">درس‌های مدرسه</span><h2>هر درس، یک کشف تازه</h2><p>این جایگاه برای ویدئوی کوتاه آموزشی فارسی آماده شده است؛ با توضیح روشن، زیرنویس خوانا و تصویر مناسب.</p></div>
+<div class="shade"></div><div class="reel-copy"><span class="badge">علوم و شیمی · ویدئوی انگلیسی با توضیح فارسی</span><h2>هیدروژن؛ نخستین عنصر جدول تناوبی</h2><p>هیدروژن در دمای اتاق گاز است و نماد شیمیایی آن H است. در طبیعت معمولاً به‌شکل مولکول H₂ دیده می‌شود. این کلیپ ۴۵ ثانیه‌ای از پویانمایی آموزشی FuseSchool انتخاب شده است.</p><small class="credit">اثر: FuseSchool – Global Education · مجوز CC BY 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Properties_of_Hydrogen_-_Chemistry_for_All_-_FuseSchool.webm" target="_blank" rel="noopener">جزئیات مجوز و منبع</a></small></div>
 <div class="reel-actions"><button class="round play" aria-label="پخش یا توقف">▶</button><button class="round mute" aria-label="روشن یا خاموش کردن صدا">♪</button></div><div class="progress"><span></span></div>
 </article>
 <article class="reel" data-category="history">
@@ -71,11 +72,13 @@ footer{border-top:1px solid #ffffff16;padding:20px 0 30px;color:var(--muted);fon
 <article class="reel" data-category="science">
 <div class="visual"><span class="visual-label">علم، ساده و دیدنی</span><span class="symbol">🔬</span></div><div class="shade"></div><div class="reel-copy"><span class="badge">علم و فناوری</span><h2>پشت پرده پدیده‌های علمی</h2><p>از فضا و بدن انسان تا هوش مصنوعی؛ دانستنی‌هایی که در چند لحظه یاد می‌گیریم.</p></div><div class="reel-actions"><button class="round play" aria-label="پخش یا توقف">▶</button><button class="round mute" aria-label="روشن یا خاموش کردن صدا">♪</button></div><div class="progress"><span></span></div>
 </article>
-<article class="reel" data-category="life">
-<div class="visual"><span class="visual-label">مهارت‌های زندگی</span><span class="symbol">🧭</span></div><div class="shade"></div><div class="reel-copy"><span class="badge">روان‌شناسی و مهارت</span><h2>فکر کردن، تصمیم گرفتن، یاد گرفتن</h2><p>مفاهیم کاربردی روان‌شناسی و مهارت‌های فردی با زبان ساده و مسئولانه.</p></div><div class="reel-actions"><button class="round play" aria-label="پخش یا توقف">▶</button><button class="round mute" aria-label="روشن یا خاموش کردن صدا">♪</button></div><div class="progress"><span></span></div>
+<article class="reel has-video" data-category="life">
+<video controls playsinline muted preload="none" data-end="45" aria-label="پویانمایی ساختار و کارکرد مغز"><source src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Animation_of_the_anatomy_and_physiology_of_the_human_brain_AS.webm" type="video/webm"></video>
+<div class="visual"><span class="visual-label">مهارت‌های زندگی</span><span class="symbol">🧭</span></div><div class="shade"></div><div class="reel-copy"><span class="badge">زیست‌شناسی · پویانمایی</span><h2>مغز و شبکه شگفت‌انگیز نورون‌ها</h2><p>این پویانمایی بخش‌هایی از مغز، رگ‌های خونی، سیناپس‌ها و فعالیت نورون‌ها را نمایش می‌دهد. توضیح فارسی: نورون‌ها پیام‌ها را در دستگاه عصبی منتقل می‌کنند.</p><small class="credit">اثر: Agnieszka Starostecka · مجوز CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Animation_of_the_anatomy_and_physiology_of_the_human_brain_AS.webm" target="_blank" rel="noopener">جزئیات مجوز و منبع</a></small></div><div class="reel-actions"><button class="round play" aria-label="پخش یا توقف">▶</button><button class="round mute" aria-label="روشن یا خاموش کردن صدا">♪</button></div><div class="progress"><span></span></div>
 </article>
-<article class="reel" data-category="nature">
-<div class="visual"><span class="visual-label">جهان زنده</span><span class="symbol">🌿</span></div><div class="shade"></div><div class="reel-copy"><span class="badge">طبیعت و محیط‌زیست</span><h2>شگفتی‌های طبیعت</h2><p>پدیده‌های طبیعی، حیات‌وحش و راه‌های حفاظت از محیط‌زیست.</p></div><div class="reel-actions"><button class="round play" aria-label="پخش یا توقف">▶</button><button class="round mute" aria-label="روشن یا خاموش کردن صدا">♪</button></div><div class="progress"><span></span></div>
+<article class="reel has-video" data-category="nature">
+<video controls playsinline muted preload="none" data-end="45" aria-label="ویدئوی آموزشی تشکیل فسیل‌ها"><source src="https://upload.wikimedia.org/wikipedia/commons/6/6d/Wie_entstehen_Fossilien_%28CC_by_4.0%29.webm" type="video/webm"></video>
+<div class="visual"><span class="visual-label">جهان زنده</span><span class="symbol">🌿</span></div><div class="shade"></div><div class="reel-copy"><span class="badge">علوم زمین · ویدئوی آلمانی با توضیح فارسی</span><h2>فسیل‌ها چگونه شکل می‌گیرند؟</h2><p>فسیل‌ها بقایای جانداران یا نشانه‌های فعالیت آن‌ها هستند که در شرایط ویژه در رسوبات حفظ می‌شوند. این کلیپ از مجموعه آموزشی Terra X انتخاب شده است.</p><small class="credit">اثر: ZDF / Terra X / Spiegel TV و همکاران · مجوز CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Wie_entstehen_Fossilien_(CC_by_4.0).webm" target="_blank" rel="noopener">جزئیات مجوز و منبع</a></small></div><div class="reel-actions"><button class="round play" aria-label="پخش یا توقف">▶</button><button class="round mute" aria-label="روشن یا خاموش کردن صدا">♪</button></div><div class="progress"><span></span></div>
 </article>
 <article class="reel" data-category="thought">
 <div class="visual"><span class="visual-label">اندیشه و پرسش</span><span class="symbol">💡</span></div><div class="shade"></div><div class="reel-copy"><span class="badge">فلسفه و سواد رسانه‌ای</span><h2>پرسش‌هایی برای دقیق‌تر اندیشیدن</h2><p>ایده‌های فلسفی، منطق و سواد رسانه‌ای در قالب روایت‌های کوتاه.</p></div><div class="reel-actions"><button class="round play" aria-label="پخش یا توقف">▶</button><button class="round mute" aria-label="روشن یا خاموش کردن صدا">♪</button></div><div class="progress"><span></span></div>
@@ -88,7 +91,7 @@ footer{border-top:1px solid #ffffff16;padding:20px 0 30px;color:var(--muted);fon
 <article class="reel" data-category="media"><div class="visual"><span class="visual-label">خبر را تحلیل کنیم</span><span class="symbol">📰</span></div><div class="shade"></div><div class="reel-copy"><span class="badge">رسانه و خبر</span><h2>چطور خبر درست را تشخیص دهیم؟</h2><p>راستی‌آزمایی، شناخت منبع، تشخیص تیتر گمراه‌کننده و سواد رسانه‌ای در زندگی روزمره.</p></div><div class="reel-actions"><button class="round play" aria-label="پخش یا توقف">▶</button><button class="round mute" aria-label="روشن یا خاموش کردن صدا">♪</button></div><div class="progress"><span></span></div></article>
 <article class="reel" data-category="religion"><div class="visual"><span class="visual-label">معارف و اخلاق</span><span class="symbol">📖</span></div><div class="shade"></div><div class="reel-copy"><span class="badge">معارف و اخلاق</span><h2>مفهوم‌های اخلاقی در زندگی</h2><p>روایت‌های کوتاه درباره مسئولیت‌پذیری، انصاف، امانت‌داری و اندیشه‌های اخلاقی.</p></div><div class="reel-actions"><button class="round play" aria-label="پخش یا توقف">▶</button><button class="round mute" aria-label="روشن یا خاموش کردن صدا">♪</button></div><div class="progress"><span></span></div></article>
 </section>
-<aside class="side"><span class="eyebrow">SHORT VIDEO FEED</span><h3>ویترین عمودی، شبیه ریلز</h3><p>قاب‌ها با پیمایش عمودی جابه‌جا می‌شوند و برای نمایش ویدئوهای عمودی در موبایل طراحی شده‌اند.</p><ul><li>نمایش عمودی با پیمایش مرحله‌ای</li><li>دکمه‌های پخش و صدا برای هر ویدئو</li><li>فیلتر موضوعی</li><li>طراحی واکنش‌گرا برای موبایل</li></ul><div class="status">وضعیت محتوا: موضوعات گسترش یافته و چارچوب ریلز آماده است؛ فایل‌های ویدئویی هنوز اضافه نشده‌اند. تا زمان بررسی مجوز بازنشر و محتوای تصویری، ویدئوی نامطمئن منتشر نمی‌شود.</div><div class="empty">برای هر ویدئو باید فایل MP4/WebM مجاز و بررسی‌شده، عنوان، توضیح و نام منبع ثبت شود. این قاب‌ها فعلاً نمونهٔ چیدمان هستند، نه ویدئوی در حال پخش.</div></aside>
+<aside class="side"><span class="eyebrow">SHORT VIDEO FEED</span><h3>ویترین عمودی، شبیه ریلز</h3><p>قاب‌ها با پیمایش عمودی جابه‌جا می‌شوند و برای نمایش ویدئوهای عمودی در موبایل طراحی شده‌اند.</p><ul><li>نمایش عمودی با پیمایش مرحله‌ای</li><li>دکمه‌های پخش و صدا برای هر ویدئو</li><li>فیلتر موضوعی</li><li>طراحی واکنش‌گرا برای موبایل</li></ul><div class="status">وضعیت محتوا: سه ویدئوی واقعی با پخش مستقیم اضافه شده‌اند. زبان اصلی دو ویدئو انگلیسی و آلمانی است و توضیح فارسی کنار آن‌ها آمده است. تا زمان بررسی مجوز بازنشر و محتوای تصویری، ویدئوی نامطمئن منتشر نمی‌شود.</div><div class="empty">سه قاب دارای ویدئوی واقعی هستند؛ بقیه قاب‌ها تا زمان یافتن و بررسی فایل‌های مجاز، نمونهٔ چیدمان‌اند. ویدئوها از Wikimedia Commons بارگذاری می‌شوند و برای کاهش مصرف اینترنت، پخش هرکدام به یک بخش کوتاه محدود شده است.</div></aside>
 </div>
 </main>
 <footer><div class="wrap">© رسانه محمدمهدی حمزه‌ای · انتشار مسئولانه و شفاف</div></footer>
@@ -104,6 +107,7 @@ footer{border-top:1px solid #ffffff16;padding:20px 0 30px;color:var(--muted);fon
  }));
  reels.forEach(reel=>{
   const video=reel.querySelector('video');
+  if(video){const end=Number(video.dataset.end||0);video.addEventListener('timeupdate',()=>{if(end&&video.currentTime>=end){video.pause();video.currentTime=0;}});}
   const play=reel.querySelector('.play');
   const mute=reel.querySelector('.mute');
   if(play) play.addEventListener('click',()=>{
