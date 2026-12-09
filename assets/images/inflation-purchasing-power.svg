@@ -7,24 +7,20 @@
 .sparkle{animation:sparklePulse 3.8s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.artwork,.ambient,.sparkle{animation:none!important}}
 
-@keyframes depthFront {
-  0%,100% { transform: perspective(900px) translate3d(0,0,24px) rotateX(0deg) rotateY(-2deg) scale(1); }
-  50% { transform: perspective(900px) translate3d(-9px,-20px,55px) rotateX(7deg) rotateY(9deg) scale(1.055); }
+@keyframes artworkFloat {
+  0%,100% { transform: perspective(1100px) translate3d(0,0,0) rotateX(0deg) rotateY(0deg) scale(1); }
+  50% { transform: perspective(1100px) translate3d(0,-9px,0) rotateX(2deg) rotateY(-2deg) scale(1.025); }
 }
-@keyframes depthBack {
-  0%,100% { transform: perspective(1000px) translate3d(0,0,-12px) rotateY(2deg) scale(.99); }
-  50% { transform: perspective(1000px) translate3d(12px,13px,8px) rotateY(-8deg) scale(1.035); }
+@keyframes orbitClockwise { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+@keyframes orbitCounter { from { transform:rotate(360deg); } to { transform:rotate(0deg); } }
+@keyframes atomPulse { 0%,100%{opacity:.55} 50%{opacity:1} }
+.artwork { transform-box:view-box; transform-origin:600px 350px; animation:artworkFloat 5.5s ease-in-out infinite; }
+.atom-orbits { pointer-events:none; }
+.atom-ring { fill:none; stroke:#9fc0ff; stroke-width:2.5; opacity:.34; }
+.atom-dot { transform-box:view-box; transform-origin:600px 350px; animation:orbitClockwise 5s linear infinite; }
+.atom-dot.reverse { animation:orbitCounter 6.5s linear infinite; }
+.atom-dot circle { fill:#f3ca7e; filter:drop-shadow(0 0 8px #f3ca7e); animation:atomPulse 1.8s ease-in-out infinite; }
+@media(prefers-reduced-motion:reduce) {
+ .artwork,.atom-dot,.atom-dot circle { animation:none!important; }
 }
-@keyframes liveGlow {
-  0%,100% { opacity:.28; transform:scale(.88); }
-  50% { opacity:.95; transform:scale(1.16); }
-}
-@keyframes orbitTurn { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
-.artwork > g { transform-box:fill-box; transform-origin:center; transform-style:preserve-3d; }
-.artwork > g:nth-child(1) { animation:depthFront 5.2s ease-in-out infinite; }
-.artwork > g:nth-child(2) { animation:depthBack 6.4s ease-in-out infinite; }
-.ambient { animation:liveGlow 5.5s ease-in-out infinite!important; transform-box:fill-box; transform-origin:center; }
-.orbit { transform-box:fill-box; transform-origin:center; animation:orbitTurn 32s linear infinite; }
-.sparkle { animation:sparklePulse 1.9s ease-in-out infinite!important; }
-@media(prefers-reduced-motion:reduce) { .artwork,.artwork > g,.ambient,.orbit,.sparkle { animation:none!important; } }
-</style></defs><rect width="1200" height="700" fill="url(#bg)"/><circle class="ambient" cx="900" cy="130" r="370" fill="url(#glow)"/><circle class="ambient" cx="180" cy="600" r="300" fill="url(#glow)"/><rect width="1200" height="700" fill="url(#dots)"/><path d="M0 590Q250 520 480 610T930 590T1200 570V700H0Z" fill="#071326" opacity=".45"/><g opacity=".7" fill="none" stroke="#7ea8e8"><path d="M70 130h170M70 150h95M950 530h180M1030 550h100" stroke-width="3" opacity=".25"/><circle class="orbit" cx="1020" cy="170" r="75" stroke-width="2" opacity=".25"/><circle class="orbit" cx="1020" cy="170" r="100" stroke-width="2" opacity=".12"/></g><g class="artwork" filter="url(#shadow)"><g transform="translate(260 180)"><path d="M0 360h600" stroke="#9cb0ca" stroke-width="10" stroke-linecap="round"/><rect x="55" y="245" width="90" height="115" rx="12" fill="#79a6e8"/><rect x="205" y="190" width="90" height="170" rx="12" fill="#5488dc"/><rect x="355" y="115" width="90" height="245" rx="12" fill="#315eea"/><rect x="505" y="35" width="90" height="325" rx="12" fill="#e7bd72"/><path d="M75 205l160-80 150-45 155-55" fill="none" stroke="#f4d18c" stroke-width="12" stroke-linecap="round"/><path d="M500 25l42-4-10 42" fill="none" stroke="#f4d18c" stroke-width="12" stroke-linecap="round"/></g><g transform="translate(830 130)"><circle cx="85" cy="85" r="78" fill="#e7bd72" stroke="#fff0c8" stroke-width="8"/><path d="M85 38v94M110 57q-15-25-48-10-25 12 0 31l40 16q28 16 0 37-34 20-60-8" fill="none" stroke="#10213b" stroke-width="12" stroke-linecap="round"/></g></g><g class="sparkle" fill="#e7bd72"><circle cx="180" cy="230" r="7"/><circle cx="1030" cy="410" r="8"/><circle cx="920" cy="620" r="5"/></g><path d="M85 630h220" stroke="#e7bd72" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>
+</style></defs><rect width="1200" height="700" fill="url(#bg)"/><circle class="ambient" cx="900" cy="130" r="370" fill="url(#glow)"/><circle class="ambient" cx="180" cy="600" r="300" fill="url(#glow)"/><rect width="1200" height="700" fill="url(#dots)"/><path d="M0 590Q250 520 480 610T930 590T1200 570V700H0Z" fill="#071326" opacity=".45"/><g opacity=".7" fill="none" stroke="#7ea8e8"><path d="M70 130h170M70 150h95M950 530h180M1030 550h100" stroke-width="3" opacity=".25"/><circle class="orbit" cx="1020" cy="170" r="75" stroke-width="2" opacity=".25"/><circle class="orbit" cx="1020" cy="170" r="100" stroke-width="2" opacity=".12"/></g><g class="atom-orbits"><ellipse class="atom-ring" cx="600" cy="350" rx="350" ry="125" transform="rotate(-24 600 350)"/><ellipse class="atom-ring" cx="600" cy="350" rx="285" ry="190" transform="rotate(42 600 350)"/><ellipse class="atom-ring" cx="600" cy="350" rx="220" ry="260" transform="rotate(-58 600 350)"/><g class="atom-dot"><circle cx="950" cy="350" r="9"/></g><g class="atom-dot reverse"><circle cx="885" cy="350" r="7"/></g><g class="atom-dot"><circle cx="820" cy="350" r="6"/></g></g><g class="artwork" filter="url(#shadow)"><g transform="translate(260 180)"><path d="M0 360h600" stroke="#9cb0ca" stroke-width="10" stroke-linecap="round"/><rect x="55" y="245" width="90" height="115" rx="12" fill="#79a6e8"/><rect x="205" y="190" width="90" height="170" rx="12" fill="#5488dc"/><rect x="355" y="115" width="90" height="245" rx="12" fill="#315eea"/><rect x="505" y="35" width="90" height="325" rx="12" fill="#e7bd72"/><path d="M75 205l160-80 150-45 155-55" fill="none" stroke="#f4d18c" stroke-width="12" stroke-linecap="round"/><path d="M500 25l42-4-10 42" fill="none" stroke="#f4d18c" stroke-width="12" stroke-linecap="round"/></g><g transform="translate(830 130)"><circle cx="85" cy="85" r="78" fill="#e7bd72" stroke="#fff0c8" stroke-width="8"/><path d="M85 38v94M110 57q-15-25-48-10-25 12 0 31l40 16q28 16 0 37-34 20-60-8" fill="none" stroke="#10213b" stroke-width="12" stroke-linecap="round"/></g></g><g class="sparkle" fill="#e7bd72"><circle cx="180" cy="230" r="7"/><circle cx="1030" cy="410" r="8"/><circle cx="920" cy="620" r="5"/></g><path d="M85 630h220" stroke="#e7bd72" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>
