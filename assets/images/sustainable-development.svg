@@ -6,4 +6,25 @@
 .ambient{transform-box:fill-box;transform-origin:center;animation:ambientPulse 8s ease-in-out infinite}
 .sparkle{animation:sparklePulse 3.8s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.artwork,.ambient,.sparkle{animation:none!important}}
-</style></defs><rect width="1200" height="700" fill="url(#bg)"/><circle class="ambient" cx="900" cy="130" r="370" fill="url(#glow)"/><circle class="ambient" cx="180" cy="600" r="300" fill="url(#glow)"/><rect width="1200" height="700" fill="url(#dots)"/><path d="M0 590Q250 520 480 610T930 590T1200 570V700H0Z" fill="#071326" opacity=".45"/><g opacity=".7" fill="none" stroke="#7ea8e8"><path d="M70 130h170M70 150h95M950 530h180M1030 550h100" stroke-width="3" opacity=".25"/><circle cx="1020" cy="170" r="75" stroke-width="2" opacity=".25"/><circle cx="1020" cy="170" r="100" stroke-width="2" opacity=".12"/></g><g class="artwork" filter="url(#shadow)"><g transform="translate(280 165)"><path d="M300 20C120 20 20 145 20 285c0 100 75 145 160 145 170 0 290-150 290-330-55-45-110-80-170-80Z" fill="#2e8b78" stroke="#a8e1c9" stroke-width="9"/><path d="M100 365Q220 210 430 75" stroke="#d7f0df" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M195 275q-80-15-105-100 95-5 135 55M300 190q-5-90 75-145 30 90-35 160" fill="#a8e1c9"/><path d="M285 365v-90" stroke="#e7bd72" stroke-width="14" stroke-linecap="round"/></g><g transform="translate(790 315)"><path d="M0 150l75-115 75 115Z" fill="#e7bd72"/><path d="M55 150V80h40v70" fill="#315eea"/><path d="M-10 165h170" stroke="#b5d4c7" stroke-width="12" stroke-linecap="round"/></g></g><g class="sparkle" fill="#e7bd72"><circle cx="180" cy="230" r="7"/><circle cx="1030" cy="410" r="8"/><circle cx="920" cy="620" r="5"/></g><path d="M85 630h220" stroke="#e7bd72" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>
+
+@keyframes depthFront {
+  0%,100% { transform: perspective(900px) translate3d(0,0,24px) rotateX(0deg) rotateY(-2deg) scale(1); }
+  50% { transform: perspective(900px) translate3d(-9px,-20px,55px) rotateX(7deg) rotateY(9deg) scale(1.055); }
+}
+@keyframes depthBack {
+  0%,100% { transform: perspective(1000px) translate3d(0,0,-12px) rotateY(2deg) scale(.99); }
+  50% { transform: perspective(1000px) translate3d(12px,13px,8px) rotateY(-8deg) scale(1.035); }
+}
+@keyframes liveGlow {
+  0%,100% { opacity:.28; transform:scale(.88); }
+  50% { opacity:.95; transform:scale(1.16); }
+}
+@keyframes orbitTurn { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+.artwork > g { transform-box:fill-box; transform-origin:center; transform-style:preserve-3d; }
+.artwork > g:nth-child(1) { animation:depthFront 5.2s ease-in-out infinite; }
+.artwork > g:nth-child(2) { animation:depthBack 6.4s ease-in-out infinite; }
+.ambient { animation:liveGlow 5.5s ease-in-out infinite!important; transform-box:fill-box; transform-origin:center; }
+.orbit { transform-box:fill-box; transform-origin:center; animation:orbitTurn 32s linear infinite; }
+.sparkle { animation:sparklePulse 1.9s ease-in-out infinite!important; }
+@media(prefers-reduced-motion:reduce) { .artwork,.artwork > g,.ambient,.orbit,.sparkle { animation:none!important; } }
+</style></defs><rect width="1200" height="700" fill="url(#bg)"/><circle class="ambient" cx="900" cy="130" r="370" fill="url(#glow)"/><circle class="ambient" cx="180" cy="600" r="300" fill="url(#glow)"/><rect width="1200" height="700" fill="url(#dots)"/><path d="M0 590Q250 520 480 610T930 590T1200 570V700H0Z" fill="#071326" opacity=".45"/><g opacity=".7" fill="none" stroke="#7ea8e8"><path d="M70 130h170M70 150h95M950 530h180M1030 550h100" stroke-width="3" opacity=".25"/><circle class="orbit" cx="1020" cy="170" r="75" stroke-width="2" opacity=".25"/><circle class="orbit" cx="1020" cy="170" r="100" stroke-width="2" opacity=".12"/></g><g class="artwork" filter="url(#shadow)"><g transform="translate(280 165)"><path d="M300 20C120 20 20 145 20 285c0 100 75 145 160 145 170 0 290-150 290-330-55-45-110-80-170-80Z" fill="#2e8b78" stroke="#a8e1c9" stroke-width="9"/><path d="M100 365Q220 210 430 75" stroke="#d7f0df" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M195 275q-80-15-105-100 95-5 135 55M300 190q-5-90 75-145 30 90-35 160" fill="#a8e1c9"/><path d="M285 365v-90" stroke="#e7bd72" stroke-width="14" stroke-linecap="round"/></g><g transform="translate(790 315)"><path d="M0 150l75-115 75 115Z" fill="#e7bd72"/><path d="M55 150V80h40v70" fill="#315eea"/><path d="M-10 165h170" stroke="#b5d4c7" stroke-width="12" stroke-linecap="round"/></g></g><g class="sparkle" fill="#e7bd72"><circle cx="180" cy="230" r="7"/><circle cx="1030" cy="410" r="8"/><circle cx="920" cy="620" r="5"/></g><path d="M85 630h220" stroke="#e7bd72" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>
