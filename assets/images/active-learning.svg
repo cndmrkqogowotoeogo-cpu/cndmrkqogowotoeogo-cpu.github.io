@@ -2,7 +2,7 @@
 @keyframes artworkFloat{0%,100%{transform:translate3d(0,0,0) rotate(-.35deg)}50%{transform:translate3d(0,-13px,0) rotate(.45deg)}}
 @keyframes ambientPulse{0%,100%{opacity:.42;transform:scale(.94)}50%{opacity:.85;transform:scale(1.09)}}
 @keyframes sparklePulse{0%,100%{opacity:.35}50%{opacity:1}}
-.artwork{transform-box:fill-box;transform-origin:center;animation:artworkFloat 6s ease-in-out infinite}
+.artwork { transform-box:view-box; transform-origin:600px 350px; animation:artworkFloat 5.5s ease-in-out infinite; }
 .ambient{transform-box:fill-box;transform-origin:center;animation:ambientPulse 8s ease-in-out infinite}
 .sparkle{animation:sparklePulse 3.8s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.artwork,.ambient,.sparkle{animation:none!important}}
