@@ -88,5 +88,34 @@ body:not(.about-page) img{
   body:not(.about-page) img{animation:none!important;transition:none!important}
 }
 
-/* Shared 3D image depth layer */
-@import url('/assets/css/image-depth.css?v=1');
+
+/* Site-wide image depth layer — Phase 1 */
+:where(main, .wrap, .container, .content, .panel, .article, .cards, .grid, .feature, .hero, .lead, .thumb, .category-hero, .video-stage, figure) img:not(.profile-photo):not([data-no-depth]) {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  filter: drop-shadow(0 9px 13px rgba(13, 30, 55, .16));
+  transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .55s ease;
+}
+:where(.thumb, .cover, .category-hero, .feature, .hero, .lead, .video-stage, figure) {
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+:where(.thumb, .cover, .category-hero, .feature, .hero, .lead, .video-stage, figure):hover img:not(.profile-photo):not([data-no-depth]) {
+  transform: perspective(1000px) rotateX(2deg) rotateY(-3deg) translateZ(8px) scale(1.025);
+  filter: drop-shadow(0 17px 20px rgba(18, 39, 72, .24)) saturate(1.06);
+}
+:where(.thumb img, .cover, .category-hero img, .feature img, .hero img, .lead img, .video-stage img) {
+  border-radius: inherit;
+}
+@media (hover: none) {
+  :where(.thumb, .cover, .category-hero, .feature, .hero, .lead, .video-stage, figure):hover img:not(.profile-photo):not([data-no-depth]) {
+    transform: none;
+    filter: drop-shadow(0 9px 13px rgba(13, 30, 55, .16));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(main, .wrap, .container, .content, .panel, .article, .cards, .grid, .feature, .hero, .lead, .thumb, .category-hero, .video-stage, figure) img:not(.profile-photo):not([data-no-depth]) {
+    transition: none !important;
+    transform: none !important;
+  }
+}
