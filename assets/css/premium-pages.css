@@ -87,3 +87,6 @@ body:not(.about-page) img{
 @media(prefers-reduced-motion:reduce){
   body:not(.about-page) img{animation:none!important;transition:none!important}
 }
+
+/* Shared 3D image depth layer */
+@import url('/assets/css/image-depth.css?v=1');
