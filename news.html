@@ -150,6 +150,20 @@ footer{background:#081326}a:focus-visible,button:focus-visible,input:focus-visib
 @media(max-width:800px){.feature-art{min-height:220px!important}.card-art{height:150px!important}}
 @media(max-width:560px){.feature-art{min-height:180px!important}.card-art{height:100%!important;min-height:165px!important}}
 </style>
+<style id="modern-newsroom-polish">
+:root{--gold:#e0b66e;--blue:#315ee8}
+body{background:radial-gradient(ellipse at 85% 0,#e8edf7 0,transparent 38%),#f5f6f8}
+.top{letter-spacing:.2px}.mast,.nav{max-width:1200px}
+.intro{isolation:isolate;overflow:hidden;border-radius:26px}
+.intro:after{animation:news-orbit 18s linear infinite}
+.card,.feature{overflow:hidden;backdrop-filter:blur(8px)}
+.card-art{background-image:linear-gradient(135deg,#152947,#31558b)!important}
+.card-art:before{animation:news-orbit 14s linear infinite}
+.read,.filters button,.pill{transition:transform .2s,box-shadow .2s,background .2s}
+.read:active,.filters button:active{transform:scale(.97)}
+@keyframes news-orbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.intro:after,.card-art:before{animation:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main-content">رفتن به محتوای اصلی</a>
