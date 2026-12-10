@@ -72,6 +72,20 @@ header p{max-width:760px;color:#c2d2d5}
 .comment-form{display:flex;gap:8px}.comment-form input{min-width:0;flex:1;border:1px solid #45616b;border-radius:12px;padding:10px;background:#07131b;color:white;font:inherit}
 .comment-list{display:grid;gap:8px;margin-top:12px}.comment-item{padding:9px 12px;border-radius:10px;background:#ffffff09;font-size:12px;overflow-wrap:anywhere}
 .local-note{font-size:11px!important;color:#e5c27b!important;margin-top:10px!important}
+</style>
+<style id="mobile-video-layout-fix">
+/* Real media cards: video first, caption below it */
+.reel.has-video{height:auto!important;min-height:0!important;display:flex;flex-direction:column;overflow:hidden;background:#07131b}
+.reel.has-video video{position:relative!important;inset:auto!important;display:block!important;width:100%;height:auto!important;aspect-ratio:9/16;object-fit:contain;background:#000;z-index:1}
+.reel.has-video .visual,.reel.has-video .shade{display:none!important}
+.reel.has-video .reel-copy{position:relative!important;inset:auto!important;order:2;max-width:none;width:100%;padding:16px 18px 18px;background:#10232d;border-top:1px solid #ffffff1c;z-index:2}
+.reel.has-video .reel-copy h2{margin:8px 0 5px}
+.reel.has-video .reel-copy p{max-width:none}
+.reel.has-video .reel-actions{position:absolute;left:12px;top:12px;bottom:auto;z-index:5}
+.reel.has-video .progress{display:none}
+.video-error{padding:9px 11px;border:1px solid #b87958;border-radius:10px;background:#3b211b;color:#ffe1d5;font-size:12px}
+.interaction-panel{margin-top:20px}
+@media(max-width:800px){.reel.has-video video{aspect-ratio:9/16}.reel.has-video .reel-copy{padding:14px}}
 </style></head>
 <body>
 <div class="top"><div class="wrap"><a href="index.html">← بازگشت به صفحه اصلی</a></div></div>
