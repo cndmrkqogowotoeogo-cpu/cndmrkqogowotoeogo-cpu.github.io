@@ -39,6 +39,29 @@ footer{border-top:1px solid #ffffff16;padding:20px 0 30px;color:var(--muted);fon
 @media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static;order:-1}.feed{height:76svh;min-height:520px}.reel{min-height:520px}}
 @media(max-width:480px){header{padding-top:25px}.feed{height:74svh;min-height:490px;border-radius:15px}.reel{min-height:490px;border-radius:15px}.reel-copy{right:15px;left:15px;bottom:18px;max-width:84%}.reel-actions{left:10px;bottom:22px}.round{width:39px;height:39px}.visual .visual-label{top:15px;right:15px}}
 </style>
+<style id="modern-reels-polish">
+:root{--mint:#9be6d1;--gold:#f0cb83}
+body{background:radial-gradient(ellipse at 50% -10%,#234d5a 0,transparent 48%),#050d16}
+.top{background:#07111ddd;backdrop-filter:blur(14px)}
+header{padding:clamp(28px,6vw,64px) 0 25px}
+header h1{font-size:clamp(32px,6vw,54px);letter-spacing:-1.2px}
+header p{max-width:760px;color:#c2d2d5}
+.topicbar{position:sticky;top:0;z-index:8;padding:12px 0;background:#07131be8;backdrop-filter:blur(16px);border-block:1px solid #ffffff16}
+.filter{border-radius:999px!important;padding:8px 14px!important;transition:.2s}
+.filter.active{box-shadow:0 5px 18px #8ed8c233}
+.layout{gap:22px}
+.feed{border:1px solid #ffffff20;border-radius:24px;box-shadow:0 25px 70px #0007;scrollbar-width:thin;scrollbar-color:#537b7d transparent}
+.reel{border:1px solid #ffffff22;border-radius:22px;overflow:hidden;box-shadow:inset 0 0 60px #0005}
+.reel video{background:#03080c;object-fit:cover}
+.reel:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#06131c55,transparent 30%,transparent 55%,#02070c99)}
+.reel-copy,.reel-actions,.progress{z-index:4}
+.reel-copy{padding:18px;border:1px solid #ffffff20;border-radius:18px;background:linear-gradient(120deg,#07131bc9,#10252a9c);backdrop-filter:blur(12px)}
+.badge{background:#8ed8c233;border-color:#9be6d188}
+.round{box-shadow:0 8px 22px #0006;backdrop-filter:blur(10px)}
+.side{border-color:#ffffff20;box-shadow:0 18px 44px #0004}
+@media(max-width:800px){.topicbar{top:0}.feed{border-radius:18px}.reel{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
 <div class="top"><div class="wrap"><a href="index.html">← بازگشت به صفحه اصلی</a></div></div>
