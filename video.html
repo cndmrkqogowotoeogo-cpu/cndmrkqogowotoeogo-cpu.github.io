@@ -106,6 +106,17 @@ header p{max-width:760px;color:#c2d2d5}
 .interaction-panel{position:relative}
 @media(max-width:800px){.feed{height:82svh;min-height:500px}.reel.has-video video{height:62svh!important;max-height:680px}.reel.has-video .reel-copy{padding:12px 14px 16px}.reel-actions .round{width:38px;height:38px}}
 </style>
+<style id="playback-layout-fix">
+/* پخش کامل و پیمایش صفحه‌ای؛ جلوگیری از بریده‌شدن قاب‌ها در موبایل */
+.feed{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;scroll-snap-type:none!important}
+.reel{scroll-snap-align:none!important}
+.reel.has-video{height:auto!important;min-height:0!important;margin-bottom:22px}
+.reel.has-video video{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;max-height:68svh!important;aspect-ratio:auto!important;object-fit:contain!important;background:#000}
+.reel.has-video .reel-copy{position:relative!important;inset:auto!important;order:2;width:100%;max-width:none;padding:14px 18px 18px}
+.reel.has-video .reel-actions{top:12px!important;bottom:auto!important}
+.video-error{margin:12px 0 0;padding:10px 12px;border:1px solid #d18b65;border-radius:10px;background:#3b211b;color:#ffe1d5;font-size:12px}
+@media(max-width:800px){.feed{height:auto!important;min-height:0!important}.reel.has-video video{max-height:64svh!important}.reel.has-video{border-radius:14px}}
+</style>
 </head>
 <body>
 <div class="top"><div class="wrap"><a href="index.html">← بازگشت به صفحه اصلی</a></div></div>
@@ -219,7 +230,7 @@ header p{max-width:760px;color:#c2d2d5}
   const mute=reel.querySelector('.mute');
   if(play) play.addEventListener('click',()=>{
    if(!video)return;
-   if(video.paused){video.play();play.textContent='Ⅱ'}else{video.pause();play.textContent='▶'}
+   if(video.paused){const attempt=video.play();if(attempt&&attempt.catch)attempt.catch(()=>{showPlaybackError(reel,'مرورگر نتوانست این فایل ویدئویی را پخش کند. از پیوند منبع کنار توضیحات استفاده کن.');});play.textContent='Ⅱ'}else{video.pause();play.textContent='▶'}
   });
   if(mute) mute.addEventListener('click',()=>{
    if(!video)return;
@@ -231,7 +242,7 @@ header p{max-width:760px;color:#c2d2d5}
   if(!video)return;
   video.addEventListener('error',()=>{
    let note=reel.querySelector('.video-error');
-   if(!note){note=document.createElement('p');note.className='video-error';note.textContent='این ویدئو در حال حاضر بارگذاری نشد؛ پیوند منبع را بررسی کنید.';reel.querySelector('.reel-copy')?.append(note);}
+   if(!note){showPlaybackError(reel,'این فایل از منبع فعلی بارگذاری نشد. پیوند منبع کنار توضیحات را باز کن.');}
   });
   video.addEventListener('playing',()=>{const note=reel.querySelector('.video-error');if(note)note.remove();});
  });
