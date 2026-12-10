@@ -62,7 +62,17 @@ header p{max-width:760px;color:#c2d2d5}
 @media(max-width:800px){.topicbar{top:0}.feed{border-radius:18px}.reel{border-radius:16px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
-\n<style id="language-note-style">.language-note{margin:0 0 18px;padding:10px 14px;border-right:3px solid var(--mint);border-radius:10px;background:#ffffff0b;color:#d8e8e6;font-size:12px}</style>\n</head>
+\n<style id="language-note-style">.language-note{margin:0 0 18px;padding:10px 14px;border-right:3px solid var(--mint);border-radius:10px;background:#ffffff0b;color:#d8e8e6;font-size:12px}</style>\n
+<style id="reels-interactions">
+.interaction-panel{margin:0 0 22px;padding:18px;border:1px solid var(--line);border-radius:18px;background:#10232d}
+.interaction-panel h3{margin:0 0 6px;font-size:17px}.interaction-panel p{margin:0 0 12px;color:var(--muted);font-size:12px}
+.interaction-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.interaction-actions button,.comment-form button{border:1px solid #45616b;border-radius:24px;padding:8px 14px;background:#0a1a22;color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.interaction-actions button.active{background:var(--mint);color:#07131b;border-color:var(--mint)}
+.comment-form{display:flex;gap:8px}.comment-form input{min-width:0;flex:1;border:1px solid #45616b;border-radius:12px;padding:10px;background:#07131b;color:white;font:inherit}
+.comment-list{display:grid;gap:8px;margin-top:12px}.comment-item{padding:9px 12px;border-radius:10px;background:#ffffff09;font-size:12px;overflow-wrap:anywhere}
+.local-note{font-size:11px!important;color:#e5c27b!important;margin-top:10px!important}
+</style></head>
 <body>
 <div class="top"><div class="wrap"><a href="index.html">← بازگشت به صفحه اصلی</a></div></div>
 <main class="wrap">
@@ -187,4 +197,32 @@ header p{max-width:760px;color:#c2d2d5}
  reels.forEach(r=>observer.observe(r));
 })();
 </script>
-</body></html>
+
+<script id="reels-interaction-logic">
+(()=> {
+ const cards=[...document.querySelectorAll('.reel')];
+ const title=document.getElementById('interaction-title'),caption=document.getElementById('interaction-caption');
+ const like=document.getElementById('like-btn'),count=document.getElementById('like-count'),save=document.getElementById('save-btn');
+ const list=document.getElementById('comment-list'),form=document.getElementById('comment-form'),input=document.getElementById('comment-input');
+ let current=cards[0];
+ const key=()=> 'hamzaei-reel-'+cards.indexOf(current);
+ const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch{return {}}};
+ function render(){
+  if(!current)return;
+  const data=read(key());title.textContent=current.querySelector('h2')?.textContent||'تعامل با روایت';
+  caption.textContent=current.querySelector('.reel-copy p')?.textContent||'برای این قاب هنوز توضیحی ثبت نشده است.';
+  like.classList.toggle('active',!!data.liked);like.firstChild.textContent=data.liked?'♥ پسندیده شد ':'♡ پسندیدن ';
+  count.textContent=data.likes||0;save.classList.toggle('active',!!data.saved);save.textContent=data.saved?'★ ذخیره شد':'☆ ذخیره';
+  list.replaceChildren();
+  (data.comments||[]).forEach(c=>{const el=document.createElement('div');el.className='comment-item';el.textContent=c;list.append(el)});
+ }
+ cards.forEach(card=>card.addEventListener('click',e=>{if(e.target.closest('button')||e.target.closest('video')){current=card;render()}else{current=card;render()}}));
+ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){current=e.target;render()}}),{root:document.querySelector('.feed'),threshold:[.6]});
+ cards.forEach(c=>observer.observe(c));
+ like.addEventListener('click',()=>{const d=read(key());d.liked=!d.liked;d.likes=Math.max(0,(d.likes||0)+(d.liked?1:-1));localStorage.setItem(key(),JSON.stringify(d));render()});
+ save.addEventListener('click',()=>{const d=read(key());d.saved=!d.saved;localStorage.setItem(key(),JSON.stringify(d));render()});
+ form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;const d=read(key());d.comments=d.comments||[];d.comments.push(value);localStorage.setItem(key(),JSON.stringify(d));input.value='';render()});
+ document.getElementById('share-btn').addEventListener('click',async()=>{const url=location.href+'#reel-'+(cards.indexOf(current)+1);try{if(navigator.share)await navigator.share({title:current.querySelector('h2')?.textContent||'روایت دانایی',url});else{await navigator.clipboard.writeText(url);caption.textContent='پیوند این روایت کپی شد.'}}catch{}});
+ render();
+})();
+</script></body></html>
