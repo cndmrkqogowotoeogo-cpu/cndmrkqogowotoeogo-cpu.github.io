@@ -86,7 +86,27 @@ header p{max-width:760px;color:#c2d2d5}
 .video-error{padding:9px 11px;border:1px solid #b87958;border-radius:10px;background:#3b211b;color:#ffe1d5;font-size:12px}
 .interaction-panel{margin-top:20px}
 @media(max-width:800px){.reel.has-video video{aspect-ratio:9/16}.reel.has-video .reel-copy{padding:14px}}
-</style></head>
+</style>
+<style id="reels-feed-v3">
+/* فید عمودی رسانه؛ کپشن زیر ویدئو */
+.feed{height:82svh;min-height:520px;scroll-snap-type:y mandatory}
+.reel.has-video{height:auto!important;min-height:0!important;display:flex;flex-direction:column;scroll-snap-align:start;margin:0 0 18px}
+.reel.has-video video{position:relative!important;inset:auto!important;display:block!important;width:100%;height:min(68svh,760px)!important;aspect-ratio:9/16;object-fit:contain;background:#000;z-index:1}
+.reel.has-video .visual,.reel.has-video .shade{display:none!important}
+.reel.has-video .reel-copy{position:relative!important;inset:auto!important;order:2;width:100%;max-width:none;padding:15px 18px 18px;background:#10232d;border-top:1px solid #ffffff20}
+.reel.has-video .reel-actions{position:absolute;left:12px;top:12px;bottom:auto;z-index:7;display:flex;flex-direction:column}
+.reel-actions .round{width:42px;height:42px}
+.reel.has-video .progress{display:none}
+.reel-actions .social-action{font-size:17px}
+.reel-actions .social-action[aria-pressed=true]{color:#ff8297;border-color:#ff8297;background:#341923e8}
+.reel-actions .comment-action{font-size:16px}
+.reel.has-video .reel-copy p{line-height:2}
+.reel:not(.has-video) .reel-actions{display:none}
+.reel:not(.has-video) .visual:after{content:"ویدئوی این بخش هنوز آماده انتشار نیست";position:absolute;bottom:22px;z-index:2;padding:7px 12px;border-radius:20px;background:#07131bdc;color:#f0cb83;font-size:11px}
+.interaction-panel{position:relative}
+@media(max-width:800px){.feed{height:82svh;min-height:500px}.reel.has-video video{height:62svh!important;max-height:680px}.reel.has-video .reel-copy{padding:12px 14px 16px}.reel-actions .round{width:38px;height:38px}}
+</style>
+</head>
 <body>
 <div class="top"><div class="wrap"><a href="index.html">← بازگشت به صفحه اصلی</a></div></div>
 <main class="wrap">
@@ -179,7 +199,7 @@ header p{max-width:760px;color:#c2d2d5}
 <div class="comment-list" id="comment-list"></div>
 <p class="local-note">توجه: نظرها و پسندها فعلاً فقط روی همین دستگاه ذخیره می‌شوند؛ برای نمایش عمومی به همه کاربران، اتصال پایگاه داده لازم است.</p>
 </section>
-<aside class="side"><span class="eyebrow">SHORT VIDEO FEED</span><h3>ویترین عمودی، شبیه ریلز</h3><p>قاب‌ها با پیمایش عمودی جابه‌جا می‌شوند و برای نمایش ویدئوهای عمودی در موبایل طراحی شده‌اند.</p><ul><li>نمایش عمودی با پیمایش مرحله‌ای</li><li>دکمه‌های پخش و صدا برای هر ویدئو</li><li>فیلتر موضوعی</li><li>طراحی واکنش‌گرا برای موبایل</li></ul><div class="status">وضعیت محتوا: سه ویدئوی واقعی با پخش مستقیم اضافه شده‌اند. زبان اصلی دو ویدئو انگلیسی و آلمانی است و توضیح فارسی کنار آن‌ها آمده است. تا زمان بررسی مجوز بازنشر و محتوای تصویری، ویدئوی نامطمئن منتشر نمی‌شود.</div><div class="empty">سه قاب دارای ویدئوی واقعی هستند؛ بقیه قاب‌ها تا زمان یافتن و بررسی فایل‌های مجاز، نمونهٔ چیدمان‌اند. ویدئوها از Wikimedia Commons بارگذاری می‌شوند و برای کاهش مصرف اینترنت، پخش هرکدام به یک بخش کوتاه محدود شده است.</div></aside>
+<aside class="side"><span class="eyebrow">SHORT VIDEO FEED</span><h3>ویترین عمودی، شبیه ریلز</h3><p>قاب‌ها با پیمایش عمودی جابه‌جا می‌شوند و برای نمایش ویدئوهای عمودی در موبایل طراحی شده‌اند.</p><ul><li>نمایش عمودی با پیمایش مرحله‌ای</li><li>دکمه‌های پخش و صدا برای هر ویدئو</li><li>فیلتر موضوعی</li><li>طراحی واکنش‌گرا برای موبایل</li></ul><div class="status">وضعیت محتوا: ۹ ویدئوی واقعی در مجموعه قرار دارند. زبان اصلی دو ویدئو انگلیسی و آلمانی است و توضیح فارسی کنار آن‌ها آمده است. تا زمان بررسی مجوز بازنشر و محتوای تصویری، ویدئوی نامطمئن منتشر نمی‌شود.</div><div class="empty">۹ قاب دارای فایل ویدئویی واقعی هستند؛ قاب‌های دیگر پیش‌نمایش موضوعی‌اند و هنوز ویدئوی قابل پخش ندارند. ویدئوها از Wikimedia Commons بارگذاری می‌شوند و برای کاهش مصرف اینترنت، پخش هرکدام به یک بخش کوتاه محدود شده است.</div></aside>
 </div>
 </main>
 <footer><div class="wrap">© رسانه محمدمهدی حمزه‌ای · انتشار مسئولانه و شفاف</div></footer>
@@ -253,4 +273,61 @@ header p{max-width:760px;color:#c2d2d5}
  document.getElementById('share-btn').addEventListener('click',async()=>{const url=location.href+'#reel-'+(cards.indexOf(current)+1);try{if(navigator.share)await navigator.share({title:current.querySelector('h2')?.textContent||'روایت دانایی',url});else{await navigator.clipboard.writeText(url);caption.textContent='پیوند این روایت کپی شد.'}}catch{}});
  render();
 })();
-</script></body></html>
+</script>
+<script id="reels-social-controls-v3">
+(()=> {
+ const cards=[...document.querySelectorAll('.reel')];
+ const panel=document.getElementById('reel-interactions');
+ const title=document.getElementById('interaction-title');
+ const caption=document.getElementById('interaction-caption');
+ const like=document.getElementById('like-btn');
+ const count=document.getElementById('like-count');
+ const save=document.getElementById('save-btn');
+ const list=document.getElementById('comment-list');
+ const form=document.getElementById('comment-form');
+ const input=document.getElementById('comment-input');
+ let current=cards.find(x=>x.querySelector('video'))||cards[0];
+ const key=card=>'hamzaei-reel-v3-'+cards.indexOf(card);
+ const read=card=>{try{return JSON.parse(localStorage.getItem(key(card))||'{}')}catch{return {}}};
+ const write=(card,data)=>localStorage.setItem(key(card),JSON.stringify(data));
+ function render(){
+  if(!current)return;
+  const d=read(current);
+  title.textContent=current.querySelector('h2')?.textContent||'تعامل با روایت';
+  caption.textContent=current.querySelector('.reel-copy p')?.textContent||'برای این بخش هنوز توضیحی ثبت نشده است.';
+  like.classList.toggle('active',!!d.liked);
+  like.firstChild.textContent=d.liked?'♥ پسندیده شد ':'♡ پسندیدن ';
+  count.textContent=d.likes||0;
+  save.classList.toggle('active',!!d.saved);
+  save.textContent=d.saved?'★ ذخیره شد':'☆ ذخیره';
+  list.replaceChildren();
+  (d.comments||[]).forEach(t=>{const el=document.createElement('div');el.className='comment-item';el.textContent=t;list.append(el)});
+ }
+ function select(card){current=card;render()}
+ cards.forEach((card,index)=>{
+  const video=card.querySelector('video');
+  if(!video)return;
+  const rail=card.querySelector('.reel-actions');
+  if(!rail)return;
+  const make=(label,icon,cls)=>{const b=document.createElement('button');b.type='button';b.className='round social-action '+cls;b.textContent=icon;b.title=label;b.setAttribute('aria-label',label);rail.append(b);return b};
+  const d=read(card);
+  const lb=make('پسندیدن','♡','like-action');lb.setAttribute('aria-pressed',String(!!d.liked));
+  lb.addEventListener('click',()=>{const x=read(card);x.liked=!x.liked;x.likes=Math.max(0,(x.likes||0)+(x.liked?1:-1));write(card,x);lb.textContent=x.liked?'♥':'♡';lb.setAttribute('aria-pressed',String(x.liked));select(card)});
+  const cb=make('ثبت نظر','▤','comment-action');
+  cb.addEventListener('click',()=>{select(card);panel.scrollIntoView({behavior:'smooth',block:'start'});input.focus()});
+  const sb=make('ذخیره','☆','save-action');sb.setAttribute('aria-pressed',String(!!d.saved));
+  sb.addEventListener('click',()=>{const x=read(card);x.saved=!x.saved;write(card,x);sb.textContent=x.saved?'★':'☆';sb.setAttribute('aria-pressed',String(x.saved));select(card)});
+  const sh=make('اشتراک‌گذاری','↗','share-action');
+  sh.addEventListener('click',async()=>{select(card);const url=location.href.split('#')[0]+'#video-'+(index+1);try{if(navigator.share)await navigator.share({title:card.querySelector('h2')?.textContent||'ریلز دانایی',url});else{await navigator.clipboard.writeText(url);caption.textContent='پیوند این ویدئو کپی شد.'}}catch(e){}});
+  card.addEventListener('click',e=>{if(!e.target.closest('button'))select(card)});
+ });
+ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.45)select(e.target)}),{root:document.querySelector('.feed'),threshold:[.45,.65]});
+ cards.forEach(card=>observer.observe(card));
+ like.addEventListener('click',()=>{const d=read(current);d.liked=!d.liked;d.likes=Math.max(0,(d.likes||0)+(d.liked?1:-1));write(current,d);render()});
+ save.addEventListener('click',()=>{const d=read(current);d.saved=!d.saved;write(current,d);render()});
+ form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;const d=read(current);d.comments=d.comments||[];d.comments.push(value);write(current,d);input.value='';render()});
+ document.getElementById('share-btn').addEventListener('click',async()=>{const url=location.href.split('#')[0]+'#video-'+(cards.indexOf(current)+1);try{if(navigator.share)await navigator.share({title:title.textContent,url});else{await navigator.clipboard.writeText(url);caption.textContent='پیوند این ویدئو کپی شد.'}}catch(e){}});
+ render();
+})();
+</script>
+</body></html>
