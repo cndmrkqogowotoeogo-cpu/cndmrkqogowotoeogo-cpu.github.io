@@ -164,6 +164,21 @@ header p{max-width:760px;color:#c2d2d5}
 <div class="visual"><span class="visual-label">آموزش فارسی</span><span class="symbol">✍️</span></div><div class="shade"></div><div class="reel-copy"><span class="badge">مهارت نوشتن · فارسی</span><h2>نوشتن مطلب؛ از ایده تا متن منسجم</h2><p>آموزش فارسی درباره نوشتن و تنظیم بخش‌های یک مقاله.</p><small class="credit">اثر: Arash · مجوز CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Persian_Wikipedia_Tutorial_-6-_Writing.webm" target="_blank" rel="noopener">منبع و مجوز</a></small></div><div class="reel-actions"><button class="round play" aria-label="پخش یا توقف">▶</button><button class="round mute" aria-label="روشن یا خاموش کردن صدا">♪</button></div><div class="progress"><span></span></div>
 </article>
 </section>
+<section class="interaction-panel" id="reel-interactions" aria-label="تعامل با ویدئو">
+<h3 id="interaction-title">تعامل با ویدئو</h3>
+<p id="interaction-caption">یک ویدئو را انتخاب کن تا توضیحاتش را بخوانی و دیدگاهت را ثبت کنی.</p>
+<div class="interaction-actions">
+<button id="like-btn" type="button">♡ پسندیدن <span id="like-count">0</span></button>
+<button id="save-btn" type="button">☆ ذخیره</button>
+<button id="share-btn" type="button">↗ اشتراک‌گذاری</button>
+</div>
+<form class="comment-form" id="comment-form">
+<input id="comment-input" maxlength="400" placeholder="نظر خودت درباره این ویدئو را بنویس…" required>
+<button type="submit">ثبت نظر</button>
+</form>
+<div class="comment-list" id="comment-list"></div>
+<p class="local-note">توجه: نظرها و پسندها فعلاً فقط روی همین دستگاه ذخیره می‌شوند؛ برای نمایش عمومی به همه کاربران، اتصال پایگاه داده لازم است.</p>
+</section>
 <aside class="side"><span class="eyebrow">SHORT VIDEO FEED</span><h3>ویترین عمودی، شبیه ریلز</h3><p>قاب‌ها با پیمایش عمودی جابه‌جا می‌شوند و برای نمایش ویدئوهای عمودی در موبایل طراحی شده‌اند.</p><ul><li>نمایش عمودی با پیمایش مرحله‌ای</li><li>دکمه‌های پخش و صدا برای هر ویدئو</li><li>فیلتر موضوعی</li><li>طراحی واکنش‌گرا برای موبایل</li></ul><div class="status">وضعیت محتوا: سه ویدئوی واقعی با پخش مستقیم اضافه شده‌اند. زبان اصلی دو ویدئو انگلیسی و آلمانی است و توضیح فارسی کنار آن‌ها آمده است. تا زمان بررسی مجوز بازنشر و محتوای تصویری، ویدئوی نامطمئن منتشر نمی‌شود.</div><div class="empty">سه قاب دارای ویدئوی واقعی هستند؛ بقیه قاب‌ها تا زمان یافتن و بررسی فایل‌های مجاز، نمونهٔ چیدمان‌اند. ویدئوها از Wikimedia Commons بارگذاری می‌شوند و برای کاهش مصرف اینترنت، پخش هرکدام به یک بخش کوتاه محدود شده است.</div></aside>
 </div>
 </main>
@@ -204,8 +219,7 @@ header p{max-width:760px;color:#c2d2d5}
   entries.forEach(entry=>{
    const video=entry.target.querySelector('video');
    if(!video)return;
-   if(entry.isIntersecting&&entry.intersectionRatio>.7){video.muted=true;video.play().catch(()=>{});}
-   else video.pause();
+   if(!entry.isIntersecting||entry.intersectionRatio<.3)video.pause();
   });
  },{root:feed,threshold:[.7]});
  reels.forEach(r=>observer.observe(r));
