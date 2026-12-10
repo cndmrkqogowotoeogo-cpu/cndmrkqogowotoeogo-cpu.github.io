@@ -215,6 +215,11 @@ header p{max-width:760px;color:#c2d2d5}
 </main>
 <footer><div class="wrap">© رسانه محمدمهدی حمزه‌ای · انتشار مسئولانه و شفاف</div></footer>
 <script>
+function showPlaybackError(reel,message){
+ let note=reel.querySelector('.video-error');
+ if(!note){note=document.createElement('p');note.className='video-error';note.setAttribute('role','status');reel.append(note);}
+ note.textContent=message;
+}
 (()=> {
  const feed=document.querySelector('.feed');
  const reels=[...document.querySelectorAll('.reel')];
@@ -257,87 +262,46 @@ header p{max-width:760px;color:#c2d2d5}
 })();
 </script>
 
-<script id="reels-interaction-logic">
+<script id="reels-social-system-v2">
 (()=> {
- const cards=[...document.querySelectorAll('.reel')];
+ const cards=[...document.querySelectorAll('.reel')],panel=document.getElementById('reel-interactions');
  const title=document.getElementById('interaction-title'),caption=document.getElementById('interaction-caption');
  const like=document.getElementById('like-btn'),count=document.getElementById('like-count'),save=document.getElementById('save-btn');
  const list=document.getElementById('comment-list'),form=document.getElementById('comment-form'),input=document.getElementById('comment-input');
- let current=cards[0];
- const key=()=> 'hamzaei-reel-'+cards.indexOf(current);
- const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch{return {}}};
- function render(){
-  if(!current)return;
-  const data=read(key());title.textContent=current.querySelector('h2')?.textContent||'تعامل با روایت';
-  caption.textContent=current.querySelector('.reel-copy p')?.textContent||'برای این قاب هنوز توضیحی ثبت نشده است.';
-  like.classList.toggle('active',!!data.liked);like.firstChild.textContent=data.liked?'♥ پسندیده شد ':'♡ پسندیدن ';
-  count.textContent=data.likes||0;save.classList.toggle('active',!!data.saved);save.textContent=data.saved?'★ ذخیره شد':'☆ ذخیره';
-  list.replaceChildren();
-  (data.comments||[]).forEach(c=>{const el=document.createElement('div');el.className='comment-item';el.textContent=c;list.append(el)});
- }
- cards.forEach(card=>card.addEventListener('click',e=>{if(e.target.closest('button')||e.target.closest('video')){current=card;render()}else{current=card;render()}}));
- const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){current=e.target;render()}}),{root:document.querySelector('.feed'),threshold:[.6]});
- cards.forEach(c=>observer.observe(c));
- like.addEventListener('click',()=>{const d=read(key());d.liked=!d.liked;d.likes=Math.max(0,(d.likes||0)+(d.liked?1:-1));localStorage.setItem(key(),JSON.stringify(d));render()});
- save.addEventListener('click',()=>{const d=read(key());d.saved=!d.saved;localStorage.setItem(key(),JSON.stringify(d));render()});
- form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;const d=read(key());d.comments=d.comments||[];d.comments.push(value);localStorage.setItem(key(),JSON.stringify(d));input.value='';render()});
- document.getElementById('share-btn').addEventListener('click',async()=>{const url=location.href+'#reel-'+(cards.indexOf(current)+1);try{if(navigator.share)await navigator.share({title:current.querySelector('h2')?.textContent||'روایت دانایی',url});else{await navigator.clipboard.writeText(url);caption.textContent='پیوند این روایت کپی شد.'}}catch{}});
- render();
-})();
-</script>
-<script id="reels-social-controls-v3">
-(()=> {
- const cards=[...document.querySelectorAll('.reel')];
- const panel=document.getElementById('reel-interactions');
- const title=document.getElementById('interaction-title');
- const caption=document.getElementById('interaction-caption');
- const like=document.getElementById('like-btn');
- const count=document.getElementById('like-count');
- const save=document.getElementById('save-btn');
- const list=document.getElementById('comment-list');
- const form=document.getElementById('comment-form');
- const input=document.getElementById('comment-input');
- let current=cards.find(x=>x.querySelector('video'))||cards[0];
- const key=card=>'hamzaei-reel-v3-'+cards.indexOf(card);
+ let current=cards.find(c=>c.querySelector('video'))||cards[0];
+ const key=card=>'hamzaei-reel-v4-'+cards.indexOf(card);
  const read=card=>{try{return JSON.parse(localStorage.getItem(key(card))||'{}')}catch{return {}}};
- const write=(card,data)=>localStorage.setItem(key(card),JSON.stringify(data));
+ const write=(card,data)=>{try{localStorage.setItem(key(card),JSON.stringify(data))}catch{}};
  function render(){
   if(!current)return;
   const d=read(current);
   title.textContent=current.querySelector('h2')?.textContent||'تعامل با روایت';
-  caption.textContent=current.querySelector('.reel-copy p')?.textContent||'برای این بخش هنوز توضیحی ثبت نشده است.';
-  like.classList.toggle('active',!!d.liked);
-  like.firstChild.textContent=d.liked?'♥ پسندیده شد ':'♡ پسندیدن ';
-  count.textContent=d.likes||0;
-  save.classList.toggle('active',!!d.saved);
-  save.textContent=d.saved?'★ ذخیره شد':'☆ ذخیره';
+  caption.textContent=current.querySelector('.reel-copy p')?.textContent||'برای این قاب هنوز توضیحی ثبت نشده است.';
+  like.classList.toggle('active',!!d.liked);like.firstChild.textContent=d.liked?'♥ پسندیده شد ':'♡ پسندیدن ';
+  count.textContent=d.likes||0;save.classList.toggle('active',!!d.saved);save.textContent=d.saved?'★ ذخیره شد':'☆ ذخیره';
   list.replaceChildren();
   (d.comments||[]).forEach(t=>{const el=document.createElement('div');el.className='comment-item';el.textContent=t;list.append(el)});
+  const rail=current.querySelector('.reel-actions');
+  if(rail){const lb=rail.querySelector('.like-action'),sb=rail.querySelector('.save-action');if(lb){lb.textContent=d.liked?'♥':'♡';lb.setAttribute('aria-pressed',String(!!d.liked))}if(sb){sb.textContent=d.saved?'★':'☆';sb.setAttribute('aria-pressed',String(!!d.saved))}}
  }
  function select(card){current=card;render()}
  cards.forEach((card,index)=>{
-  const video=card.querySelector('video');
-  if(!video)return;
   const rail=card.querySelector('.reel-actions');
-  if(!rail)return;
-  const make=(label,icon,cls)=>{const b=document.createElement('button');b.type='button';b.className='round social-action '+cls;b.textContent=icon;b.title=label;b.setAttribute('aria-label',label);rail.append(b);return b};
-  const d=read(card);
-  const lb=make('پسندیدن','♡','like-action');lb.setAttribute('aria-pressed',String(!!d.liked));
-  lb.addEventListener('click',()=>{const x=read(card);x.liked=!x.liked;x.likes=Math.max(0,(x.likes||0)+(x.liked?1:-1));write(card,x);lb.textContent=x.liked?'♥':'♡';lb.setAttribute('aria-pressed',String(x.liked));select(card)});
-  const cb=make('ثبت نظر','▤','comment-action');
-  cb.addEventListener('click',()=>{select(card);panel.scrollIntoView({behavior:'smooth',block:'start'});input.focus()});
-  const sb=make('ذخیره','☆','save-action');sb.setAttribute('aria-pressed',String(!!d.saved));
-  sb.addEventListener('click',()=>{const x=read(card);x.saved=!x.saved;write(card,x);sb.textContent=x.saved?'★':'☆';sb.setAttribute('aria-pressed',String(x.saved));select(card)});
-  const sh=make('اشتراک‌گذاری','↗','share-action');
-  sh.addEventListener('click',async()=>{select(card);const url=location.href.split('#')[0]+'#video-'+(index+1);try{if(navigator.share)await navigator.share({title:card.querySelector('h2')?.textContent||'ریلز دانایی',url});else{await navigator.clipboard.writeText(url);caption.textContent='پیوند این ویدئو کپی شد.'}}catch(e){}});
+  if(rail&&card.querySelector('video')){
+   const add=(label,icon,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className='round social-action '+cls;b.textContent=icon;b.title=label;b.setAttribute('aria-label',label);rail.append(b);b.addEventListener('click',e=>{e.stopPropagation();fn(b)});return b};
+   add('پسندیدن','♡','like-action',()=>{select(card);const d=read(card);d.liked=!d.liked;d.likes=Math.max(0,(d.likes||0)+(d.liked?1:-1));write(card,d);render()});
+   add('ثبت نظر','▤','comment-action',()=>{select(card);panel.scrollIntoView({behavior:'smooth',block:'start'});input.focus()});
+   add('ذخیره','☆','save-action',()=>{select(card);const d=read(card);d.saved=!d.saved;write(card,d);render()});
+   add('اشتراک‌گذاری','↗','share-action',async()=>{select(card);const url=location.href.split('#')[0]+'#video-'+(index+1);try{if(navigator.share)await navigator.share({title:title.textContent,url});else{await navigator.clipboard.writeText(url);caption.textContent='پیوند این ویدئو کپی شد.'}}catch{}});
+  }
   card.addEventListener('click',e=>{if(!e.target.closest('button'))select(card)});
  });
- const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.45)select(e.target)}),{root:document.querySelector('.feed'),threshold:[.45,.65]});
- cards.forEach(card=>observer.observe(card));
+ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.45)select(e.target)}),{root:null,threshold:[.45,.65]});
+ cards.forEach(c=>observer.observe(c));
  like.addEventListener('click',()=>{const d=read(current);d.liked=!d.liked;d.likes=Math.max(0,(d.likes||0)+(d.liked?1:-1));write(current,d);render()});
  save.addEventListener('click',()=>{const d=read(current);d.saved=!d.saved;write(current,d);render()});
  form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;const d=read(current);d.comments=d.comments||[];d.comments.push(value);write(current,d);input.value='';render()});
- document.getElementById('share-btn').addEventListener('click',async()=>{const url=location.href.split('#')[0]+'#video-'+(cards.indexOf(current)+1);try{if(navigator.share)await navigator.share({title:title.textContent,url});else{await navigator.clipboard.writeText(url);caption.textContent='پیوند این ویدئو کپی شد.'}}catch(e){}});
+ document.getElementById('share-btn').addEventListener('click',async()=>{const url=location.href.split('#')[0]+'#video-'+(cards.indexOf(current)+1);try{if(navigator.share)await navigator.share({title:title.textContent,url});else{await navigator.clipboard.writeText(url);caption.textContent='پیوند این ویدئو کپی شد.'}}catch{}});
  render();
 })();
 </script>
