@@ -1,5 +1,5 @@
 const CACHE_NAME = 'hamza-media-shell-v1';
-const CORE = ['/', '/index.html', '/video.html', '/offline.html', '/manifest.webmanifest', '/icon.svg'];
+const CORE = ['/', '/index.html', '/video.html', '/ai.html', '/offline.html', '/manifest.webmanifest', '/icon.svg'];
 const MAX_PAGES = 30;
 
 self.addEventListener('install', event => {
